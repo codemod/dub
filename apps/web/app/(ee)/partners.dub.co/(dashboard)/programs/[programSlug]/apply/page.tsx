@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { getProgram } from "@/lib/fetchers/get-program";
 import { programLanderSchema } from "@/lib/zod/schemas/program-lander";
 import { PageContent } from "@/ui/layout/page-content";
@@ -13,6 +14,8 @@ export default async function ProgramDetailsPage({
 }: {
   params: { programSlug: string };
 }) {
+const t = await getTranslations("program-application-page");
+
   const program = await getProgram({
     slug: programSlug,
     include: ["rewards", "defaultDiscount"],
@@ -23,7 +26,7 @@ export default async function ProgramDetailsPage({
   return (
     <PageContent>
       <MaxWidthWrapper className="mb-10 mt-4">
-        <BackLink href="/programs">Programs</BackLink>
+        <BackLink href="/programs">{t('navigation.programs-breadcrumb')}</BackLink>
         <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[300px_minmax(0,600px)]">
           <div>
             <ProgramSidebar program={program} />
@@ -40,14 +43,8 @@ export default async function ProgramDetailsPage({
             >
               {/* Hero section */}
               <div className="grid grid-cols-1 gap-5">
-                <h1 className="text-4xl font-semibold">
-                  Join the {program.name} affiliate program
-                </h1>
-                <p className="text-base text-neutral-700">
-                  Share {program.name} with your audience and for each
-                  subscription generated through your referral, you'll earn a
-                  share of the revenue on any plans they purchase.
-                </p>
+                <h1 className="text-4xl font-semibold">{t('headings.join-program-title', { "programName": program.name })}</h1>
+                <p className="text-base text-neutral-700">{t('descriptions.affiliate-program-benefits', { "programName": program.name })}</p>
               </div>
 
               {/* Content blocks */}

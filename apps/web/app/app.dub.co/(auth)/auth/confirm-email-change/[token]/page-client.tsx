@@ -1,4 +1,6 @@
 "use client";
+import { getTranslations } from "next-intl/server";
+
 
 import { EmptyState, LoadingSpinner } from "@dub/ui";
 import { useSession } from "next-auth/react";
@@ -7,6 +9,8 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 
 export default async function ConfirmEmailChangePageClient() {
+const t = await getTranslations("confirm-email-change");
+
   const router = useRouter();
   const { update, status } = useSession();
   const hasUpdatedSession = useRef(false);
@@ -29,8 +33,8 @@ export default async function ConfirmEmailChangePageClient() {
   return (
     <EmptyState
       icon={LoadingSpinner}
-      title="Verifying Email Change"
-      description="Verifying your email change request. This might take a few seconds..."
+      title={t('verification.title')}
+      description={t('verification.description')}
     />
   );
 }

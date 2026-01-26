@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useCheckFolderPermission } from "@/lib/swr/use-folder-permissions";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { FolderSummary } from "@/lib/types";
@@ -31,6 +32,8 @@ export const FolderActions = ({
   folder: FolderSummary;
   onDelete?: () => void;
 }) => {
+const t = useTranslations("folder-actions");
+
   const router = useRouter();
   const [openPopover, setOpenPopover] = useState(false);
   const { slug: workspaceSlug, defaultFolderId } = useWorkspace();
@@ -125,7 +128,7 @@ export const FolderActions = ({
                 }`}
               >
                 <Button
-                  text="Analytics"
+                  text={t('buttons.analytics')}
                   variant="outline"
                   onClick={() => {
                     setOpenPopover(false);
@@ -138,7 +141,7 @@ export const FolderActions = ({
 
               {!unsortedLinks && (
                 <Button
-                  text="Members"
+                  text={t('buttons.members')}
                   variant="outline"
                   onClick={() => {
                     setOpenPopover(false);
@@ -154,7 +157,7 @@ export const FolderActions = ({
             <div className="grid gap-px p-2">
               {!unsortedLinks && (
                 <Button
-                  text="Copy Folder ID"
+                  text={t('buttons.copy-folder-id')}
                   variant="outline"
                   onClick={() => copyFolderId()}
                   icon={
@@ -170,7 +173,7 @@ export const FolderActions = ({
               )}
 
               <Button
-                text="Set as Default"
+                text={t('buttons.set-as-default')}
                 variant="outline"
                 onClick={() => {
                   setOpenPopover(false);
@@ -188,7 +191,7 @@ export const FolderActions = ({
               {!unsortedLinks && (
                 <>
                   <Button
-                    text="Rename"
+                    text={t('buttons.rename')}
                     variant="outline"
                     onClick={() => {
                       setOpenPopover(false);
@@ -206,7 +209,7 @@ export const FolderActions = ({
                   />
 
                   <Button
-                    text="Delete"
+                    text={t('buttons.delete')}
                     variant="danger-outline"
                     onClick={() => {
                       setOpenPopover(false);

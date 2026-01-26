@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { cn } from "@dub/utils";
 import * as Popover from "@radix-ui/react-popover";
@@ -33,6 +35,8 @@ export function NavWordmark({
   isInApp?: boolean;
   className?: string;
 }) {
+const t = useTranslations("nav-wordmark");
+
   const { domain = "dub.co" } = useParams() as { domain: string };
 
   const { theme } = useContext(NavContext);
@@ -85,19 +89,19 @@ export function NavWordmark({
         >
           <div className="grid gap-1 rounded-lg border border-neutral-200 bg-white p-2 drop-shadow-sm sm:min-w-[240px] dark:border-white/[0.15] dark:bg-black">
             <ContextMenuButton
-              text="Copy Logo as SVG"
+              text={t('actions.copy-logo-svg')}
               variant="outline"
               onClick={() => copy(logoSvg)}
               icon={<Logo className="h-4 w-4" />}
             />
             <ContextMenuButton
-              text="Copy Wordmark as SVG"
+              text={t('actions.copy-wordmark-svg')}
               variant="outline"
               onClick={() => copy(wordmarkSvg)}
               icon={<Type strokeWidth={2} className="h-4 w-4" />}
             />
             <ContextMenuButton
-              text="Brand Guidelines"
+              text={t('links.brand-guidelines')}
               variant="outline"
               onClick={() => window.open("https://dub.co/brand", "_blank")}
               icon={<BoxSelect strokeWidth={2} className="h-4 w-4" />}
@@ -105,7 +109,7 @@ export function NavWordmark({
             {/* If it's in the app or it's a domain placeholder page (not dub.co homepage), show the home button */}
             {isInApp || domain != "dub.co" ? (
               <ContextMenuButton
-                text="Home Page"
+                text={t('navigation.home-page')}
                 variant="outline"
                 onClick={() =>
                   window.open(
@@ -117,7 +121,7 @@ export function NavWordmark({
               />
             ) : (
               <ContextMenuButton
-                text="Dashboard"
+                text={t('navigation.dashboard')}
                 variant="outline"
                 onClick={() => window.open("https://app.dub.co", "_blank")}
                 icon={<LayoutGrid strokeWidth={2} className="h-4 w-4" />}

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { UserProps } from "@/lib/types";
 import { Avatar, BlurImage, Button, Logo, Modal } from "@dub/ui";
@@ -22,6 +23,8 @@ function EditRoleModal({
   user: UserProps;
   role: "owner" | "member";
 }) {
+const t = useTranslations("edit-role-modal");
+
   const [editing, setEditing] = useState(false);
   const { id, name: workspaceName, logo } = useWorkspace();
   const { id: userId, name, email } = user;
@@ -32,7 +35,7 @@ function EditRoleModal({
         {logo ? (
           <BlurImage
             src={logo}
-            alt="Workspace logo"
+            alt={t('workspace-logo-alt')}
             className="h-10 w-10 rounded-full"
             width={20}
             height={20}
@@ -40,13 +43,13 @@ function EditRoleModal({
         ) : (
           <Logo />
         )}
-        <h3 className="text-lg font-medium">Change Teammate Role</h3>
-        <p className="text-center text-sm text-neutral-500">
-          This will change <b className="text-neutral-800">{name || email}</b>'s
-          role in <b className="text-neutral-800">{workspaceName}</b> to{" "}
-          <b className="text-neutral-800">{role}</b>. Are you sure you want to
-          continue?
-        </p>
+        <h3 className="text-lg font-medium">{t('heading.change-teammate-role')}</h3>
+        <p className="text-center text-sm text-neutral-500">{t.rich('messages.role-change-confirmation', {
+      component0: (chunks) => <b className="text-neutral-800">{name || email}</b>,
+      component1: (chunks) => <b className="text-neutral-800">{workspaceName}</b>,
+      component2: (chunks) => <b className="text-neutral-800">{role}</b>
+    })}
+          </p>
       </div>
 
       <div className="flex flex-col space-y-4 bg-neutral-50 px-4 py-8 text-left sm:px-16">
@@ -58,7 +61,7 @@ function EditRoleModal({
           </div>
         </div>
         <Button
-          text="Confirm"
+          text={t('buttons.confirm')}
           loading={editing}
           onClick={() => {
             setEditing(true);

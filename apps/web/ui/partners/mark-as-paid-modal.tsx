@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { markPayoutPaidAction } from "@/lib/actions/partners/mark-payout-paid";
 import { mutatePrefix } from "@/lib/swr/mutate";
 import useWorkspace from "@/lib/swr/use-workspace";
@@ -36,6 +37,8 @@ function MarkAsPaidModalInner({
   setShowMarkAsPaidModal,
   payout,
 }: Omit<MarkAsPaidModalProps, "showMarkAsPaidModal">) {
+const t = useTranslations("mark-payout-paid-modal");
+
   const { id: workspaceId } = useWorkspace();
   const { programId } = useParams();
 
@@ -56,23 +59,18 @@ function MarkAsPaidModalInner({
   return (
     <>
       <div className="space-y-2 border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">
-          Mark payout as paid
-        </h3>
+        <h3 className="text-lg font-medium leading-none">{t('headings.mark-as-paid')}</h3>
       </div>
 
       <div className="bg-neutral-50 p-4 sm:p-6">
-        <p className="text-sm text-neutral-800">
-          Are you sure you want to manually mark this payout as paid? This
-          action cannot be undone.
-        </p>
+        <p className="text-sm text-neutral-800">{t('messages.confirmation-warning')}</p>
       </div>
 
       <div className="flex items-center justify-end gap-2 border-t border-neutral-200 bg-neutral-50 px-4 py-5 sm:px-6">
         <Button
           onClick={() => setShowMarkAsPaidModal(false)}
           variant="secondary"
-          text="Cancel"
+          text={t('buttons.cancel')}
           className="h-8 w-fit px-3"
         />
         <Button
@@ -85,7 +83,7 @@ function MarkAsPaidModalInner({
           }
           autoFocus
           loading={isExecuting || hasSucceeded}
-          text="Mark as paid"
+          text={t('buttons.mark-as-paid')}
           className="h-8 w-fit px-3"
         />
       </div>

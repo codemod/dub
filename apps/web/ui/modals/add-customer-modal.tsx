@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { CustomerProps } from "@/lib/types";
 import { createCustomerBodySchema } from "@/lib/zod/schemas/customers";
@@ -21,6 +22,8 @@ const AddCustomerModal = ({
   setShowModal,
   onSuccess,
 }: AddCustomerModalProps) => {
+const t = useTranslations("add-customer-modal");
+
   const { id: workspaceId } = useWorkspace();
   const { isMobile } = useMediaQuery();
 
@@ -72,7 +75,7 @@ const AddCustomerModal = ({
   return (
     <Modal showModal={showModal} setShowModal={setShowModal}>
       <div className="space-y-2 border-b border-neutral-200 px-4 py-4 sm:px-6">
-        <h3 className="text-lg font-medium">Create new customer</h3>
+        <h3 className="text-lg font-medium">{t('heading.create-new-customer')}</h3>
       </div>
 
       <div className="bg-neutral-50">
@@ -84,33 +87,26 @@ const AddCustomerModal = ({
         >
           <div className="flex flex-col gap-4 px-4 py-6 text-left sm:px-6">
             <div>
-              <label className="text-sm font-normal text-neutral-500">
-                External ID (Required)
-              </label>
+              <label className="text-sm font-normal text-neutral-500">{t('labels.external-id-required')}</label>
               <input
                 type="text"
                 required
                 autoComplete="off"
                 className="mt-2 block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
-                placeholder="cus_GWGrkftJdYlZD2mq"
+                placeholder={t('placeholders.external-id-example')}
                 autoFocus={!isMobile}
                 {...register("externalId", { required: true })}
               />
-              <p className="mt-2 text-xs text-neutral-500">
-                The customer's unique ID in your database (can also be their
-                email)
-              </p>
+              <p className="mt-2 text-xs text-neutral-500">{t('descriptions.external-id-help')}</p>
             </div>
 
             <div>
-              <label className="text-sm font-normal text-neutral-500">
-                Name
-              </label>
+              <label className="text-sm font-normal text-neutral-500">{t('labels.name')}</label>
               <input
                 type="text"
                 autoComplete="off"
                 className="mt-2 block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
-                placeholder="John Doe"
+                placeholder={t('placeholders.name-example')}
                 {...register("name", {
                   setValueAs: (value) => (value === "" ? null : value),
                 })}
@@ -118,14 +114,12 @@ const AddCustomerModal = ({
             </div>
 
             <div>
-              <label className="text-sm font-normal text-neutral-500">
-                Email
-              </label>
+              <label className="text-sm font-normal text-neutral-500">{t('labels.email')}</label>
               <input
                 type="email"
                 autoComplete="off"
                 className="mt-2 block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
-                placeholder="john@example.com"
+                placeholder={t('placeholders.email-example')}
                 {...register("email", {
                   setValueAs: (value) => (value === "" ? null : value),
                 })}
@@ -138,14 +132,14 @@ const AddCustomerModal = ({
               <Button
                 type="button"
                 variant="secondary"
-                text="Cancel"
+                text={t('buttons.cancel')}
                 className="h-9 w-fit"
                 onClick={() => setShowModal(false)}
                 disabled={isSubmitting}
               />
               <Button
                 type="submit"
-                text="Create customer"
+                text={t('buttons.create-customer')}
                 className="h-9 w-fit"
                 loading={isSubmitting}
                 disabled={!externalId}

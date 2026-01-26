@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { useLocalStorage, useMediaQuery } from "@dub/ui";
 import { cn } from "@dub/utils";
@@ -18,6 +20,8 @@ const SCALE_FACTOR = 0.03;
 const OPACITY_FACTOR = 0.1;
 
 export function News({ articles }: { articles: NewsArticle[] }) {
+const t = useTranslations("sidebar-news");
+
   const [dismissedNews, setDismissedNews] = useLocalStorage<string[]>(
     "dismissed-news",
     [],
@@ -82,7 +86,7 @@ export function News({ articles }: { articles: NewsArticle[] }) {
           </div>
         ))}
         <div className="pointer-events-none invisible" aria-hidden>
-          <NewsCard title="Title" description="Description" />
+          <NewsCard title={t('placeholders.title')} description={t('placeholders.description')} />
         </div>
         {showCompleted && !cardCount && (
           <div
@@ -91,9 +95,7 @@ export function News({ articles }: { articles: NewsArticle[] }) {
           >
             <div className="animate-fade-in absolute inset-0 rounded-lg border border-neutral-300 [animation-delay:2.3s] [animation-direction:reverse] [animation-duration:0.2s]" />
             <AnimatedLogo className="w-1/3 text-neutral-500" />
-            <span className="animate-fade-in text-xs font-medium text-neutral-500 [animation-delay:2.3s] [animation-direction:reverse] [animation-duration:0.2s]">
-              You're all caught up!
-            </span>
+            <span className="animate-fade-in text-xs font-medium text-neutral-500 [animation-delay:2.3s] [animation-direction:reverse] [animation-duration:0.2s]">{t('messages.all-caught-up')}</span>
           </div>
         )}
       </div>
@@ -118,6 +120,8 @@ function NewsCard({
   href?: string;
   active?: boolean;
 }) {
+const t = useTranslations("sidebar-news");
+
   const { isMobile } = useMediaQuery();
 
   const ref = useRef<HTMLDivElement>(null);
@@ -263,16 +267,12 @@ function NewsCard({
               href={href || "https://dub.co"}
               target="_blank"
               className="font-medium text-neutral-700 transition-colors duration-75 hover:text-neutral-900"
-            >
-              Read more
-            </Link>
+            >{t('actions.read-more')}</Link>
             <button
               type="button"
               onClick={dismiss}
               className="text-neutral-600 transition-colors duration-75 hover:text-neutral-900"
-            >
-              Dismiss
-            </button>
+            >{t('actions.dismiss')}</button>
           </div>
         </div>
       </div>

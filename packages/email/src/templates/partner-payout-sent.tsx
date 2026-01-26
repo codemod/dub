@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { currencyFormatter, DUB_WORDMARK, formatDate } from "@dub/utils";
 import {
   Body,
@@ -41,6 +42,8 @@ export function PartnerPayoutSent({
     endDate?: Date | null;
   };
 }) {
+const t = useTranslations("partner-payout-sent");
+
   const saleAmountInDollars = currencyFormatter(payout.amount / 100, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -65,7 +68,7 @@ export function PartnerPayoutSent({
   return (
     <Html>
       <Head />
-      <Preview>You've been paid!</Preview>
+      <Preview>{t('headings.payment-received')}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
@@ -77,35 +80,32 @@ export function PartnerPayoutSent({
               />
             </Section>
 
-            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
-              You've been paid!
-            </Heading>
+            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">{t('headings.payment-received')}</Heading>
 
             <Text className="text-sm leading-6 text-neutral-600">
-              <strong className="text-black">{program.name}</strong> has sent
-              you <strong className="text-black">{saleAmountInDollars}</strong>
+              {t.rich('messages.payout-amount', {
+      component0: (chunks) => <strong className="text-black">{program.name}</strong>,
+      component1: (chunks) => <strong className="text-black">{saleAmountInDollars}</strong>
+    })}
               {startDate && endDate ? (
                 <>
-                  {" "}
-                  for affiliate sales made from{" "}
-                  <strong className="text-black">{startDate}</strong> to{" "}
-                  <strong className="text-black">{endDate}</strong>.
-                </>
+                  {t.rich('messages.sales-period', {
+      component0: (chunks) => <strong className="text-black">{startDate}</strong>,
+      component1: (chunks) => <strong className="text-black">{endDate}</strong>
+    })}
+                  
+                  </>
               ) : (
                 "."
               )}
             </Text>
-            <Text className="text-sm leading-6 text-neutral-600">
-              The funds are on their way to your account.
-            </Text>
+            <Text className="text-sm leading-6 text-neutral-600">{t('messages.funds-transfer-status')}</Text>
 
             <Section className="mb-12 mt-8">
               <Link
                 className="rounded-lg bg-neutral-900 px-4 py-3 text-[12px] font-semibold text-white no-underline"
                 href={`https://partners.dub.co/settings/payouts?payoutId=${payout.id}`}
-              >
-                View payout
-              </Link>
+              >{t('buttons.view-payout')}</Link>
             </Section>
             <Footer email={email} />
           </Container>

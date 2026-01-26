@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Button, Modal, useRouterStuff, useScrollProgress } from "@dub/ui";
 import { cn, getPlanDetails, PLANS, PRO_PLAN } from "@dub/utils";
 import { usePlausible } from "next-plausible";
@@ -22,6 +23,8 @@ function WelcomeModal({
   showWelcomeModal: boolean;
   setShowWelcomeModal: Dispatch<SetStateAction<boolean>>;
 }) {
+const t = useTranslations("welcome-modal");
+
   const { queryParams } = useRouterStuff();
   const searchParams = useSearchParams();
 
@@ -80,25 +83,17 @@ function WelcomeModal({
                   plan ? "text-left" : "text-center",
                 )}
               >
-                {plan
-                  ? `Dub ${plan.name} looks good on you!`
-                  : "Welcome to Dub!"}
+                {plan ? t('headings.welcome-with-plan_0', { "planName": plan.name }) : t('headings.welcome-with-plan_1')}
               </h1>
               <p
                 className={cn(
                   "mt-2 text-sm text-neutral-500",
                   plan ? "text-left" : "text-center",
                 )}
-              >
-                Thanks for signing up – your account is ready to go! Now you
-                have one central, organized place to build and manage all your
-                short links.
-              </p>
+              >{t('descriptions.account-ready')}</p>
               {plan && (
                 <>
-                  <h2 className="mb-2 mt-6 text-base font-medium text-neutral-950">
-                    Explore the benefits of your {plan.name} plan
-                  </h2>
+                  <h2 className="mb-2 mt-6 text-base font-medium text-neutral-950">{t('headings.plan-benefits', { "planName": plan.name })}</h2>
                   <PlanFeatures plan={plan.name} />
                 </>
               )}
@@ -112,7 +107,7 @@ function WelcomeModal({
           <Button
             type="button"
             variant="primary"
-            text="Get started"
+            text={t('buttons.get-started')}
             className="mt-2"
             onClick={() =>
               queryParams({

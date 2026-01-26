@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Icon } from "@dub/ui";
 import { cn, currencyFormatter, nFormatter } from "@dub/utils";
 import Link from "next/link";
@@ -21,6 +22,8 @@ export function ProgramStatsFilter({
   variant?: "compact" | "loose";
   error: boolean;
 }) {
+const t = useTranslations("program-stats-filter");
+
   return (
     <Link href={href}>
       {variant === "compact" ? (
@@ -37,7 +40,7 @@ export function ProgramStatsFilter({
             <div className="text-xs text-neutral-500">{label}</div>
             {count !== undefined || error ? (
               <div className="text-base font-medium leading-tight text-neutral-800">
-                {error ? "-" : nFormatter(count, { full: true })}
+                {error ? t('stats.error-placeholder_0') : nFormatter(count, { full: true })}
               </div>
             ) : (
               <div className="h-5 w-10 min-w-0 animate-pulse rounded-md bg-neutral-200" />
