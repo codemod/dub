@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { ExpandedLinkProps } from "@/lib/types";
 import { UserAvatar } from "@/ui/links/link-title-column";
 import { Tooltip } from "@dub/ui";
@@ -11,6 +12,8 @@ interface LinkCreatorInfoProps {
 }
 
 export function LinkCreatorInfo({ link }: { link: ExpandedLinkProps }) {
+const t = useTranslations("link-creator-info");
+
   const { slug } = useParams();
 
   if (!link.user) return null;
@@ -18,7 +21,7 @@ export function LinkCreatorInfo({ link }: { link: ExpandedLinkProps }) {
   return (
     <div className="flex items-center gap-1 border-t border-neutral-200 py-8 text-sm text-neutral-600">
       <UserAvatar user={link.user} />
-      <span>Created by</span>
+      <span>{t('labels.created-by')}</span>
       <Link
         href={`/${slug}/links?userId=${link.user.id}`}
         target="_blank"

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import useDiscounts from "@/lib/swr/use-discounts";
 import useProgram from "@/lib/swr/use-program";
@@ -18,6 +20,8 @@ export function ProgramSettingsDiscountsPageClient() {
 }
 
 const DefaultDiscount = () => {
+const t = useTranslations("program-discounts-settings");
+
   const { program } = useProgram();
   const { discounts, loading } = useDiscounts();
 
@@ -35,13 +39,9 @@ const DefaultDiscount = () => {
       <div className="flex flex-col gap-6 px-6 py-8">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-neutral-900">
-              Referral Discount <Badge variant="gray">Default</Badge>
+            <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-neutral-900">{t('headings.referral-discount')}<Badge variant="gray">{t('badges.default')}</Badge>
             </h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              The discount offered to all customers when referred by your
-              partners
-            </p>
+            <p className="mt-1 text-sm text-neutral-600">{t('descriptions.default-discount')}</p>
           </div>
         </div>
 
@@ -56,12 +56,10 @@ const DefaultDiscount = () => {
                 <div className="flex size-10 items-center justify-center rounded-full border border-neutral-300">
                   <BadgePercent className="size-5" />
                 </div>
-                <p className="text-sm text-neutral-600">
-                  No default referral discount created
-                </p>
+                <p className="text-sm text-neutral-600">{t('messages.no-default-discount')}</p>
               </div>
               <Button
-                text="Create default discount"
+                text={t('buttons.create-default-discount')}
                 variant="primary"
                 className="h-8 w-fit px-3"
                 onClick={() => setIsOpen(true)}
@@ -77,6 +75,8 @@ const DefaultDiscount = () => {
 };
 
 const AdditionalDiscounts = () => {
+const t = useTranslations("program-discounts-settings");
+
   const { program } = useProgram();
   const { discounts, loading } = useDiscounts();
 
@@ -93,15 +93,11 @@ const AdditionalDiscounts = () => {
       <div className="flex flex-col gap-6 px-6 py-8">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-neutral-900">
-              Additional Referral Discounts
-            </h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              Add additional discounts for your referred customers
-            </p>
+            <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-neutral-900">{t('headings.additional-referral-discounts')}</h2>
+            <p className="mt-1 text-sm text-neutral-600">{t('descriptions.additional-discounts')}</p>
           </div>
           <Button
-            text="Create discount"
+            text={t('buttons.create-discount')}
             variant="primary"
             className="h-8 w-fit px-3"
             onClick={() => setIsOpen(true)}
@@ -129,12 +125,8 @@ const AdditionalDiscounts = () => {
               <BadgePercent className="size-6 text-neutral-800" />
             </div>
             <div className="flex flex-col items-center gap-1 px-4 text-center">
-              <p className="text-base font-medium text-neutral-900">
-                Additional Discounts
-              </p>
-              <p className="text-sm text-neutral-600">
-                No additional discounts have been added yet
-              </p>
+              <p className="text-base font-medium text-neutral-900">{t('headings.additional-discounts')}</p>
+              <p className="text-sm text-neutral-600">{t('messages.no-additional-discounts')}</p>
             </div>
           </div>
         )}
@@ -151,6 +143,8 @@ const Discount = ({
   discount: DiscountProps;
   isDefault: boolean;
 }) => {
+const t = useTranslations("program-discounts-settings");
+
   const { DiscountSheet, setIsOpen } = useDiscountSheet({
     ...(discount && { discount }),
     isDefault,
@@ -172,9 +166,9 @@ const Discount = ({
             </span>
           </div>
           {discount.partnersCount && discount?.partnersCount > 0 ? (
-            <Badge variant="green">{discount.partnersCount} partners</Badge>
+            <Badge variant="green">{t('badges.partners-count', { "discountPartnersCount": discount.partnersCount })}</Badge>
           ) : (
-            <Badge variant="gray">All partners</Badge>
+            <Badge variant="gray">{t('badges.all-partners')}</Badge>
           )}
         </div>
       </div>

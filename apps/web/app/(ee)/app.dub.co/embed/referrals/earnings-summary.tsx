@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Button, InfoTooltip } from "@dub/ui";
 import { currencyFormatter } from "@dub/utils";
 
@@ -8,11 +9,13 @@ export function ReferralsEmbedEarningsSummary({
   earnings: { upcoming: number; paid: number };
   programSlug: string;
 }) {
+const t = useTranslations("referrals-embed-earnings");
+
   return (
     <div className="border-border-subtle bg-bg-default flex flex-col justify-between gap-4 rounded-lg border p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
-          <p className="text-content-subtle text-sm">Earnings</p>
+          <p className="text-content-subtle text-sm">{t('headings.earnings')}</p>
           <InfoTooltip content="Summary of your commission earnings from your referrals." />
         </div>
         <a
@@ -20,7 +23,7 @@ export function ReferralsEmbedEarningsSummary({
           target="_blank"
         >
           <Button
-            text="Settings"
+            text={t('buttons.settings')}
             variant="secondary"
             className="h-7 p-2 text-sm"
           />

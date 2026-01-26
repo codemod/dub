@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { clientAccessCheck } from "@/lib/api/tokens/permissions";
 import useDomains from "@/lib/swr/use-domains";
@@ -32,6 +34,8 @@ import { ChevronDown, Crown } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function CustomDomains() {
+const t = useTranslations("domains-settings");
+
   const {
     id: workspaceId,
     plan,
@@ -79,10 +83,7 @@ export function CustomDomains() {
 
   const disabledTooltip = exceededDomains ? (
     <TooltipContent
-      title={`You can only add up to ${domainsLimit} ${pluralize(
-        "domain",
-        domainsLimit || 0,
-      )} on the ${capitalize(plan)} plan. Upgrade to add more domains`}
+      title={t('limits.upgrade-required-message', { "domainsLimit": domainsLimit, "domainsLimit0": domainsLimit || 0, "capitalizePlan": capitalize(plan) })}
       cta="Upgrade"
       onClick={() => {
         queryParams({
@@ -131,7 +132,7 @@ export function CustomDomains() {
               content={
                 <div className="grid w-screen gap-px p-2 sm:w-fit sm:min-w-[17rem]">
                   <Button
-                    text="Connect a domain you own"
+                    text={t('buttons.connect-domain')}
                     variant="outline"
                     icon={<Globe className="h-4 w-4" />}
                     className="h-9 justify-start px-2 text-neutral-800"
@@ -139,20 +140,16 @@ export function CustomDomains() {
                   />
                   <Button
                     text={
-                      <div className="flex items-center gap-3">
-                        Claim free .link domain
-                        {plan === "free" ? (
+                      <div className="flex items-center gap-3">{t('buttons.claim-free-link-domain')}{plan === "free" ? (
                           <Badge
                             variant="neutral"
                             className="flex items-center gap-1"
                           >
                             <Crown className="size-3" />
-                            <span className="uppercase">Pro</span>
+                            <span className="uppercase">{t('badges.pro-plan')}</span>
                           </Badge>
                         ) : dotLinkClaimed ? (
-                          <span className="rounded-md border border-green-200 bg-green-500/10 px-1 py-0.5 text-xs text-green-900">
-                            Claimed
-                          </span>
+                          <span className="rounded-md border border-green-200 bg-green-500/10 px-1 py-0.5 text-xs text-green-900">{t('badges.claimed-status')}</span>
                         ) : null}
                       </div>
                     }
@@ -172,8 +169,7 @@ export function CustomDomains() {
                 variant="primary"
                 className="h-9 w-fit rounded-lg"
                 text={
-                  <div className="flex items-center gap-2">
-                    Add custom domain{" "}
+                  <div className="flex items-center gap-2">{t('buttons.add-custom-domain')}
                     <ChevronDown className="size-4 transition-transform duration-75 group-data-[state=open]:rotate-180" />
                   </div>
                 }
@@ -207,18 +203,14 @@ export function CustomDomains() {
               <div className="flex flex-col items-center gap-4 rounded-xl border border-neutral-200 py-10">
                 <EmptyState
                   icon={Globe}
-                  title={
-                    archived
-                      ? "No archived domains found"
-                      : "No custom domains found"
-                  }
+                  title={archived ? t('empty-states.no-domains-conditional_0') : t('empty-states.no-domains-conditional_1')}
                 />
                 <AddDomainButton />
               </div>
             ) : (
               <AnimatedEmptyState
-                title="No custom domains found"
-                description="Use custom domains for better brand recognition and click-through rates"
+                title={t('empty-states.no-custom-domains')}
+                description={t('empty-states.custom-domains-description')}
                 cardContent={
                   <>
                     <Globe className="size-4 text-neutral-700" />

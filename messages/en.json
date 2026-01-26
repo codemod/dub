@@ -1,0 +1,298 @@
+{
+  "nav-wordmark": {
+    "actions": {
+      "copy-logo-svg": "Copy Logo as SVG",
+      "copy-wordmark-svg": "Copy Wordmark as SVG"
+    },
+    "links": {
+      "brand-guidelines": "Brand Guidelines"
+    },
+    "navigation": {
+      "home-page": "Home Page",
+      "dashboard": "Dashboard"
+    }
+  },
+  "partner-payout-sent": {
+    "headings": {
+      "payment-received": "You've been paid!"
+    },
+    "messages": {
+      "payout-amount": "<component0>{program.name}</component0> has sent you <component1>{saleAmountInDollars}</component1>",
+      "sales-period": " for affiliate sales made from <component0>{startDate}</component0> to <component1>{endDate}</component1>.",
+      "funds-transfer-status": "The funds are on their way to your account."
+    },
+    "buttons": {
+      "view-payout": "View payout"
+    }
+  },
+  "email-updated": {
+    "preview": {
+      "email-updated": "Your email address has been updated"
+    },
+    "branding": {
+      "dub-alt-text": "Dub"
+    },
+    "headings": {
+      "email-changed": "Your email address has been changed"
+    },
+    "messages": {
+      "account-email-changed": "The e-mail address for your Dub account has been changed from <component0>{oldEmail}</component0> to <component1>{newEmail}</component1>.",
+      "unauthorized-change-help": "If you did not make this change, please contact our support team or <component0>update your email address</component0> .",
+      "old-email-notice": "This message is being sent to your old e-mail address only."
+    }
+  },
+  "program-stats-filter": {
+    "stats": {
+      "error-placeholder_0": "-"
+    }
+  },
+  "mark-payout-paid-modal": {
+    "headings": {
+      "mark-as-paid": "Mark payout as paid"
+    },
+    "messages": {
+      "confirmation-warning": "Are you sure you want to manually mark this payout as paid? This action cannot be undone."
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "mark-as-paid": "Mark as paid"
+    }
+  },
+  "welcome-modal": {
+    "headings": {
+      "welcome-with-plan_0": "Dub {planName} looks good on you!",
+      "welcome-with-plan_1": "Welcome to Dub!",
+      "plan-benefits": "Explore the benefits of your {planName} plan"
+    },
+    "descriptions": {
+      "account-ready": "Thanks for signing up – your account is ready to go! Now you have one central, organized place to build and manage all your short links."
+    },
+    "buttons": {
+      "get-started": "Get started"
+    }
+  },
+  "register-domain-success-modal": {
+    "headings": {
+      "congratulations": "Congratulations! You've claimed"
+    },
+    "descriptions": {
+      "domain-ready-with-learn-more": "Your domain is now registered and ready to use, though it may take some time for the domain configuration to propagate globally. <component0>Learn more.</component0>"
+    },
+    "buttons": {
+      "start-using-domain": "Start using your domain"
+    }
+  },
+  "link-builder-advanced-modal": {
+    "headings": {
+      "advanced-options": "Advanced Options"
+    },
+    "tooltips": {
+      "keyboard-shortcut-hint": "Press <component0>V</component0> to open this quickly",
+      "external-id-description": "A unique identifier for this link in your database.",
+      "external-id-system-description": "A unique identifier for this link in your system."
+    },
+    "keyboard": {
+      "shortcut-key": "V"
+    },
+    "labels": {
+      "external-id": "External ID",
+      "tenant-id": "Tenant ID"
+    },
+    "placeholders": {
+      "external-id-example": "Eg: 123456",
+      "tenant-id-example": "Eg: user_123"
+    },
+    "buttons": {
+      "remove-advanced-options": "Remove advanced options",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  },
+  "edit-role-modal": {
+    "workspace-logo-alt": "Workspace logo",
+    "heading": {
+      "change-teammate-role": "Change Teammate Role"
+    },
+    "messages": {
+      "role-change-confirmation": "This will change <component0>{name || email}</component0>''s role in <component1>{workspaceName}</component1> to <component2>{role}</component2>. Are you sure you want to continue?"
+    },
+    "buttons": {
+      "confirm": "Confirm"
+    }
+  },
+  "add-customer-modal": {
+    "heading": {
+      "create-new-customer": "Create new customer"
+    },
+    "labels": {
+      "external-id-required": "External ID (Required)",
+      "name": "Name",
+      "email": "Email"
+    },
+    "placeholders": {
+      "external-id-example": "cus_GWGrkftJdYlZD2mq",
+      "name-example": "John Doe",
+      "email-example": "john@example.com"
+    },
+    "descriptions": {
+      "external-id-help": "The customer's unique ID in your database (can also be their email)"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "create-customer": "Create customer"
+    }
+  },
+  "link-creator-info": {
+    "labels": {
+      "created-by": "Created by"
+    }
+  },
+  "sidebar-news": {
+    "placeholders": {
+      "title": "Title",
+      "description": "Description"
+    },
+    "messages": {
+      "all-caught-up": "You're all caught up!"
+    },
+    "actions": {
+      "read-more": "Read more",
+      "dismiss": "Dismiss"
+    }
+  },
+  "folder-actions": {
+    "buttons": {
+      "analytics": "Analytics",
+      "members": "Members",
+      "copy-folder-id": "Copy Folder ID",
+      "set-as-default": "Set as Default",
+      "rename": "Rename",
+      "delete": "Delete"
+    }
+  },
+  "signup-oauth": {
+    "buttons": {
+      "continue-with-google": "Continue with Google",
+      "continue-with-github": "Continue with GitHub"
+    }
+  },
+  "analytics-export-button": {
+    "buttons": {
+      "download-csv": "Download as CSV"
+    }
+  },
+  "qr-code-utils": {
+    "image": {
+      "alt-text": "Logo"
+    }
+  },
+  "onboarding-step-page": {
+    "badges": {
+      "paid-plan-required": "Paid plan required"
+    }
+  },
+  "oauth-apps-settings": {
+    "headings": {
+      "page-title": "OAuth Applications"
+    },
+    "tooltips": {
+      "integration-guide": "Learn how to use OAuth applications to build integrations with Dub."
+    },
+    "buttons": {
+      "create-app": "Create OAuth App"
+    },
+    "empty-state": {
+      "no-apps-found": "No OAuth applications found"
+    }
+  },
+  "domains-settings": {
+    "limits": {
+      "upgrade-required-message": "You can only add up to {domainsLimit} {domainsLimit0,plural,one{domain} other{domains}} on the {capitalizePlan} plan. Upgrade to add more domains"
+    },
+    "buttons": {
+      "connect-domain": "Connect a domain you own",
+      "claim-free-link-domain": "Claim free .link domain",
+      "add-custom-domain": "Add custom domain"
+    },
+    "badges": {
+      "pro-plan": "Pro",
+      "claimed-status": "Claimed"
+    },
+    "empty-states": {
+      "no-domains-conditional_0": "No archived domains found",
+      "no-domains-conditional_1": "No custom domains found",
+      "no-custom-domains": "No custom domains found",
+      "custom-domains-description": "Use custom domains for better brand recognition and click-through rates"
+    }
+  },
+  "program-discounts-settings": {
+    "headings": {
+      "referral-discount": "Referral Discount",
+      "additional-referral-discounts": "Additional Referral Discounts",
+      "additional-discounts": "Additional Discounts"
+    },
+    "badges": {
+      "default": "Default",
+      "partners-count": "{discountPartnersCount} partners",
+      "all-partners": "All partners"
+    },
+    "descriptions": {
+      "default-discount": "The discount offered to all customers when referred by your partners",
+      "additional-discounts": "Add additional discounts for your referred customers"
+    },
+    "messages": {
+      "no-default-discount": "No default referral discount created",
+      "no-additional-discounts": "No additional discounts have been added yet"
+    },
+    "buttons": {
+      "create-default-discount": "Create default discount",
+      "create-discount": "Create discount"
+    }
+  },
+  "invite-partner-button": {
+    "buttons": {
+      "invite-partner": "Invite partner"
+    }
+  },
+  "confirm-email-change": {
+    "verification": {
+      "title": "Verifying Email Change",
+      "description": "Verifying your email change request. This might take a few seconds..."
+    }
+  },
+  "program-application-page": {
+    "navigation": {
+      "programs-breadcrumb": "Programs"
+    },
+    "headings": {
+      "join-program-title": "Join the {programName} affiliate program"
+    },
+    "descriptions": {
+      "affiliate-program-benefits": "Share {programName} with your audience and for each subscription generated through your referral, you'll earn a share of the revenue on any plans they purchase."
+    }
+  },
+  "framer-partner-login": {
+    "logo": {
+      "alt-text": "Framer Logo"
+    },
+    "headings": {
+      "sign-in-title": "Sign in to Framer Partners"
+    },
+    "messages": {
+      "not-partner-apply": "Not a Framer Partner? <component0>Apply today</component0>"
+    }
+  },
+  "referrals-embed-earnings": {
+    "headings": {
+      "earnings": "Earnings"
+    },
+    "buttons": {
+      "settings": "Settings"
+    }
+  },
+  "admin-commissions-dashboard": {
+    "messages": {
+      "no-data-available": "No data available."
+    }
+  }
+}

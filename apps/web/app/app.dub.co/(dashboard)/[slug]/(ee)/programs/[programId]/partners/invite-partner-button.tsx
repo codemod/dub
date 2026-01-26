@@ -1,9 +1,13 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { Button, useKeyboardShortcut } from "@dub/ui";
 import { useInvitePartnerSheet } from "./invite-partner-sheet";
 
 export function InvitePartnerButton() {
+const t = useTranslations("invite-partner-button");
+
   const { invitePartnerSheet, setIsOpen: setShowInvitePartnerSheet } =
     useInvitePartnerSheet();
 
@@ -15,7 +19,7 @@ export function InvitePartnerButton() {
       <Button
         type="button"
         onClick={() => setShowInvitePartnerSheet(true)}
-        text="Invite partner"
+        text={t('buttons.invite-partner')}
         shortcut="P"
       />
     </>
