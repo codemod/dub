@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import useWorkspace from "@/lib/swr/use-workspace";
 import { UpgradePlanButton } from "@/ui/workspaces/upgrade-plan-button";
@@ -38,6 +40,8 @@ const plans = ["Pro", "Business", "Advanced", "Enterprise"].map(
 );
 
 export function WorkspaceBillingUpgradePageClient() {
+const t = useTranslations("billing-upgrade-page");
+
   const { slug, plan: currentPlan, stripeId } = useWorkspace();
 
   const [mobilePlanIndex, setMobilePlanIndex] = useState(0);
@@ -55,9 +59,7 @@ export function WorkspaceBillingUpgradePageClient() {
             className="mt-px size-5 text-neutral-500 transition-transform duration-100 group-hover:-translate-x-0.5"
             strokeWidth={2}
           />
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
-            Plans
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{t('headings.plans')}</h1>
         </Link>
         <ToggleGroup
           options={[
@@ -117,9 +119,7 @@ export function WorkspaceBillingUpgradePageClient() {
                       <div>
                         <div className="relative mt-0.5 flex items-center gap-1">
                           {plan.name === "Enterprise" ? (
-                            <span className="text-sm font-medium text-neutral-900">
-                              Custom
-                            </span>
+                            <span className="text-sm font-medium text-neutral-900">{t('pricing.custom-label')}</span>
                           ) : (
                             <>
                               <NumberFlow
@@ -132,9 +132,7 @@ export function WorkspaceBillingUpgradePageClient() {
                                 }}
                                 continuous
                               />
-                              <span className="text-sm font-medium text-neutral-400">
-                                per month
-                              </span>
+                              <span className="text-sm font-medium text-neutral-400">{t('pricing.per-month-suffix')}</span>
                             </>
                           )}
                         </div>
@@ -158,22 +156,14 @@ export function WorkspaceBillingUpgradePageClient() {
                             "border border-neutral-200 bg-white text-neutral-900 shadow-sm hover:bg-neutral-50",
                           )}
                         >
-                          {plan.name === "Enterprise"
-                            ? "Contact us"
-                            : "Get started"}
+                          {plan.name === "Enterprise" ? t('buttons.enterprise-contact-or-get-started_0') : t('buttons.enterprise-contact-or-get-started_1')}
                         </Link>
                       ) : (
                         <UpgradePlanButton
                           plan={plan.name.toLowerCase()}
                           period={period}
                           disabled={disableCurrentPlan}
-                          text={
-                            disableCurrentPlan
-                              ? "Current plan"
-                              : isDowngrade
-                                ? "Downgrade"
-                                : "Upgrade"
-                          }
+                          text={disableCurrentPlan ? t('buttons.plan-action-text_0') : isDowngrade ? t('buttons.plan-action-text_1') : t('buttons.plan-action-text_2')}
                           variant={isDowngrade ? "secondary" : "primary"}
                           className="h-8 shadow-sm"
                         />

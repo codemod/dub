@@ -1,0 +1,405 @@
+{
+  "filter-select": {
+    "keyboard-shortcuts": {
+      "filter-key": "F"
+    },
+    "ai": {
+      "ask-with-search-term": "Ask AI <component0>\"{search}\"</component0>"
+    }
+  },
+  "webhook-failed-email": {
+    "preview": {
+      "webhook-failing": "Webhook is failing to deliver"
+    },
+    "alt": {
+      "dub-logo": "Dub"
+    },
+    "headings": {
+      "webhook-failing": "Webhook is failing to deliver"
+    },
+    "messages": {
+      "failure-warning": "Your webhook <component0>{webhook.url}</component0> has failed to deliver {webhookConsecutiveFailures} times and will be disabled after {webhookDisableThreshold} consecutive failures.",
+      "review-instructions": "Please review the webhook details and update the URL if necessary to restore functionality."
+    },
+    "buttons": {
+      "edit-webhook": "Edit Webhook"
+    }
+  },
+  "login-link-email": {
+    "preview": {
+      "login-link": "Your Dub Login Link"
+    },
+    "alt": {
+      "dub-logo": "Dub"
+    },
+    "headings": {
+      "login-link": "Your Login Link"
+    },
+    "messages": {
+      "welcome": "Welcome to Dub!",
+      "magic-link-instruction": "Please click the magic link below to sign in to your account.",
+      "copy-url-instruction": "or copy and paste this URL into your browser:"
+    },
+    "buttons": {
+      "sign-in": "Sign in"
+    }
+  },
+  "campaign-imported-email": {
+    "preview": {
+      "campaign-imported": "Your {provider} campaign has been imported"
+    },
+    "alt": {
+      "dub-logo": "Dub"
+    },
+    "headings": {
+      "campaign-imported": "Your {provider} campaign has been imported"
+    },
+    "messages": {
+      "import-success": "We have successfully imported your {provider} campaign <component0>{programName}↗</component0> into Dub."
+    }
+  },
+  "link-display": {
+    "sections": {
+      "ordering": "Ordering",
+      "display-properties": "Display Properties"
+    },
+    "keyboard-shortcuts": {
+      "archive-toggle": "A"
+    },
+    "toggles": {
+      "show-archived-links": "Show archived links"
+    },
+    "buttons": {
+      "reset-to-default": "Reset to default",
+      "set-as-default": "Set as default"
+    },
+    "labels": {
+      "display": "Display"
+    }
+  },
+  "payout-details-sheet": {
+    "table": {
+      "commission-details_0": "{rowOriginalQuantity} {rowOriginalQuantity,plural,one{click} other{clicks}}"
+    },
+    "headings": {
+      "payout-status": "payout"
+    },
+    "sections": {
+      "invoice-details": "Invoice details"
+    },
+    "buttons": {
+      "view-all": "View all"
+    }
+  },
+  "customer-table": {
+    "accessibility": {
+      "country-flag-alt": "{country} flag",
+      "customer-screenshot-alt": "Customer overview screenshot"
+    },
+    "currency": {
+      "usd-label": "USD"
+    },
+    "search": {
+      "placeholder": "Search by email, name, or external ID"
+    },
+    "upgrade-overlay": {
+      "heading": "Customer Insights",
+      "description": "Want to see more details about your customers' LTV, country breakdown etc.? Upgrade to our Business Plan to get deeper, real-time customer insights. <component0>Learn more ↗</component0>",
+      "button-text": "Upgrade to Business"
+    },
+    "empty-state": {
+      "title": "No customers {isFiltered,select,true{found} other{yet}}",
+      "description_0": "No customers found for the selected filters. Adjust your filters to refine your search results.",
+      "description_1": "No customers have been recorded for your workspace yet. Learn how to track your first customer."
+    },
+    "context-menu": {
+      "copy-external-id": "Copy external ID",
+      "copy-email": "Copy email"
+    }
+  },
+  "link-webhooks-modal": {
+    "headings": {
+      "title": "Link Webhooks"
+    },
+    "tooltips": {
+      "keyboard-shortcut": "Press <component0>W</component0> to open this quickly"
+    },
+    "keyboard": {
+      "shortcut-key": "W"
+    },
+    "labels": {
+      "webhooks": "Webhooks"
+    },
+    "buttons": {
+      "remove-webhooks": "Remove webhooks",
+      "cancel": "Cancel",
+      "save-webhooks": "Save webhooks",
+      "add-webhook": "Add webhook"
+    },
+    "empty-state": {
+      "no-webhooks-title": "No webhooks found",
+      "no-webhooks-description": "Add a webhook to receive a click event when someone clicks your link."
+    }
+  },
+  "import-rewardful-modal": {
+    "images": {
+      "rewardful-logo-alt": "Rewardful logo"
+    },
+    "headings": {
+      "import-campaigns": "Import Your Rewardful Campaigns"
+    },
+    "descriptions": {
+      "import-intro": "Import your existing Rewardful campaigns into {processEnvNextPublicAppName} with just a few clicks.",
+      "api-secret-location": "You can find your Rewardful API Secret on your <component0>Company settings page</component0>"
+    },
+    "messages": {
+      "loading-campaigns": "Loading campaigns..."
+    },
+    "errors": {
+      "failed-to-load-campaigns": "Failed to load campaigns. Please try again."
+    },
+    "labels": {
+      "api-secret": "Rewardful API Secret",
+      "choose-campaign": "Choose the campaign you want to import"
+    },
+    "placeholders": {
+      "enter-api-token": "Enter your Rewardful API token"
+    },
+    "buttons": {
+      "fetch-campaigns_0": "Fetching campaigns...",
+      "fetch-campaigns_1": "Fetch campaigns",
+      "import-campaign": "Import campaign"
+    },
+    "options": {
+      "select-campaign": "Select a campaign"
+    },
+    "campaign-details": {
+      "affiliates": "Affiliates",
+      "commission": "Commission",
+      "duration": "Duration",
+      "duration-value_0": "{selectedCampaignMaxCommissionPeriodMonths} months",
+      "duration-value_1": "Lifetime",
+      "type": "Type"
+    }
+  },
+  "set-default-folder-modal": {
+    "headings": {
+      "set-folder-as-default": "Set \"{folderName}\" as your default folder"
+    },
+    "descriptions": {
+      "default-folder-explanation": "This will make this folder the default folder for your links dashboard. <component0>Learn more ↗</component0>"
+    },
+    "buttons": {
+      "set-as-default": "Set as default folder"
+    }
+  },
+  "delete-account-modal": {
+    "headings": {
+      "delete-account": "Delete Account"
+    },
+    "warnings": {
+      "permanent-deletion": "Warning: This will permanently delete your account, all your workspaces, and all your short links."
+    },
+    "labels": {
+      "verification-instruction": "To verify, type <component0>confirm delete account</component0> below"
+    },
+    "buttons": {
+      "confirm-delete": "Confirm delete account"
+    }
+  },
+  "email-sign-in": {
+    "placeholders": {
+      "email-example": "panic@thedis.co",
+      "password-optional": "Password (optional)"
+    },
+    "buttons": {
+      "continue-with-method": "Continue with {password,select,true{Password} other{Email}}"
+    },
+    "links": {
+      "forgot-password": "Forgot password?"
+    }
+  },
+  "webhook-events-placeholder": {
+    "empty-state": {
+      "title": "No events",
+      "description": "No events have been logged for this webhook. Events will appear as they are logged."
+    }
+  },
+  "analytics-provider": {
+    "upgrade": {
+      "toast-title": "Upgrade for more analytics"
+    }
+  },
+  "domains-feature-graphic": {
+    "metrics": {
+      "clicks": "clicks"
+    },
+    "badges": {
+      "primary": "Primary"
+    }
+  },
+  "changelog-popup": {
+    "images": {
+      "root-domain-links-alt": "Root Domain Links"
+    }
+  },
+  "user-survey": {
+    "prompts": {
+      "where-did-you-hear": "Where did you hear about Dub?"
+    },
+    "messages": {
+      "thank-you-response": "Thank you for your response!"
+    }
+  },
+  "root-layout": {
+    "scripts": {
+      "theme-detection-embed": "\n          (() => '{\n            // Only run on referrals embed page for now\n            if (window.location.pathname !== '/embed/referrals') return;\n\n            const urlParams = new URLSearchParams(window.location.search);\n            const theme = urlParams.get('theme');\n\n            if (theme === 'dark' || (theme === 'system' && window.matchMedia(\"(prefers-color-scheme: dark)\").matches)) {\n              document.body.classList.add(\"dark\");\n            } else {\n              document.body.classList.remove(\"dark\");\n            }\n          }')();"
+    }
+  },
+  "update-password-form": {
+    "headings": {
+      "password": "Password"
+    },
+    "descriptions": {
+      "manage-password": "Manage your account password on {processEnvNextPublicAppName}."
+    },
+    "labels": {
+      "current-password": "Current Password",
+      "new-password": "New Password"
+    },
+    "tooltips": {
+      "password-requirements": "Password requirements"
+    },
+    "buttons": {
+      "update-password": "Update Password"
+    }
+  },
+  "folder-members-page": {
+    "navigation": {
+      "folders-breadcrumb": "Folders"
+    },
+    "folder-info": {
+      "link-count-suffix": "link {folderLinkCount1S}"
+    },
+    "access-control": {
+      "no-access-option": "No access",
+      "no-access-fallback": "No access"
+    }
+  },
+  "billing-upgrade-page": {
+    "headings": {
+      "plans": "Plans"
+    },
+    "pricing": {
+      "custom-label": "Custom",
+      "per-month-suffix": "per month"
+    },
+    "buttons": {
+      "enterprise-contact-or-get-started_0": "Contact us",
+      "enterprise-contact-or-get-started_1": "Get started",
+      "plan-action-text_0": "Current plan",
+      "plan-action-text_1": "Downgrade",
+      "plan-action-text_2": "Upgrade"
+    }
+  },
+  "add-color-modal": {
+    "headings": {
+      "title": "Add color"
+    },
+    "labels": {
+      "color-picker": "Color",
+      "hex-input": "Hex",
+      "color-name": "Color name"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "add-color": "Add Color"
+    }
+  },
+  "oauth-scopes-requested": {
+    "labels": {
+      "grant-permissions": "Grant permissions:"
+    }
+  },
+  "earnings-composite-chart": {
+    "labels": {
+      "total-earnings": "Total Earnings"
+    },
+    "toggle-options": {
+      "link": "Link",
+      "type": "Type"
+    }
+  },
+  "partner-onboarding-form": {
+    "labels": {
+      "full-name": "Full Name",
+      "profile-image": "Profile Image",
+      "country": "Country",
+      "description-with-optional": "Description <component0>(optional)</component0>",
+      "profile-type": "Profile Type",
+      "legal-company-name": "Legal company name"
+    },
+    "buttons": {
+      "upload-image": "Upload image",
+      "continue": "Continue"
+    },
+    "descriptions": {
+      "recommended-image-size": "Recommended size: 160x160px",
+      "country-immutable-warning": "Your country cannot be changed once set.",
+      "company-name-immutable-warning": "This cannot be changed once set."
+    },
+    "placeholders": {
+      "description-content-types": "Tell us about the kind of content you create – e.g. tech, travel, fashion, etc."
+    }
+  },
+  "partner-application-form": {
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "website-social-channel": "Website / Social media channel",
+      "promotion-plan": "How do you plan to promote {programName}?",
+      "additional-comments": "Any additional questions or comments? <component0>(optional)</component0>"
+    },
+    "placeholders": {
+      "company-name": "Acme, Inc.",
+      "email-address": "panic@thedis.co",
+      "website-url": "https://example.com"
+    },
+    "checkboxes": {
+      "age-verification": "I'm {programAgeVerification} years or older",
+      "terms-agreement": "I agree to the <component0>{programName} Partner Program Terms ↗</component0>"
+    },
+    "buttons": {
+      "submit-application": "Submit application"
+    }
+  },
+  "program-creation-form": {
+    "labels": {
+      "company-name": "Company name",
+      "logo": "Logo",
+      "custom-domain": "Custom domain",
+      "destination-url": "Destination URL"
+    },
+    "descriptions": {
+      "company-name": "The name of the company you're setting up the program for",
+      "logo": "A square logo that will be used in various parts of your program",
+      "referral-link-setup": "Set the custom domain and destination URL for your referral links",
+      "custom-domain": "Custom domain that will be used for your program's referral links",
+      "destination-url": "Where people will be redirected to when they click on your program's referral links"
+    },
+    "placeholders": {
+      "company-name": "Acme",
+      "destination-url": "https://dub.co"
+    },
+    "headings": {
+      "referral-link": "Referral link",
+      "referral-link-preview": "Referral link preview"
+    },
+    "tooltips": {
+      "domain-requirement": "A connected domain or sub-domain is required to create a program."
+    },
+    "buttons": {
+      "continue": "Continue"
+    }
+  }
+}

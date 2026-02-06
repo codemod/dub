@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import useWebhooks from "@/lib/swr/use-webhooks";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { LinkFormData } from "@/ui/links/link-builder/link-builder-provider";
@@ -37,6 +38,8 @@ function WebhooksModalInner({
 }: {
   setShowWebhooksModal: Dispatch<SetStateAction<boolean>>;
 }) {
+const t = useTranslations("link-webhooks-modal");
+
   const {
     watch: watchParent,
     getValues: getValuesParent,
@@ -71,30 +74,25 @@ function WebhooksModalInner({
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-lg font-medium">Link Webhooks</h3>
+          <h3 className="text-lg font-medium">{t('headings.title')}</h3>
         </div>
         <div className="max-md:hidden">
           <Tooltip
             content={
-              <div className="px-2 py-1 text-xs text-neutral-700">
-                Press{" "}
-                <strong className="font-medium text-neutral-950">W</strong> to
-                open this quickly
-              </div>
+              <div className="px-2 py-1 text-xs text-neutral-700">{t.rich('tooltips.keyboard-shortcut', {
+      component0: (chunks) => <strong className="font-medium text-neutral-950">{chunks}</strong>
+    })}
+                </div>
             }
             side="right"
           >
-            <kbd className="flex size-6 cursor-default items-center justify-center rounded-md border border-neutral-200 font-sans text-xs text-neutral-950">
-              W
-            </kbd>
+            <kbd className="flex size-6 cursor-default items-center justify-center rounded-md border border-neutral-200 font-sans text-xs text-neutral-950">{t('keyboard.shortcut-key')}</kbd>
           </Tooltip>
         </div>
       </div>
 
       <div className="mt-6">
-        <span className="mb-1 block text-sm font-normal text-neutral-500">
-          Webhooks
-        </span>
+        <span className="mb-1 block text-sm font-normal text-neutral-500">{t('labels.webhooks')}</span>
         <WebhookSelect
           webhookIds={webhookIds as string[]}
           onChange={(webhookIds) =>
@@ -113,16 +111,14 @@ function WebhooksModalInner({
                 setValueParent("webhookIds", [], { shouldDirty: true });
                 setShowWebhooksModal(false);
               }}
-            >
-              Remove webhooks
-            </button>
+            >{t('buttons.remove-webhooks')}</button>
           )}
         </div>
         <div className="flex items-center gap-2">
           <Button
             type="button"
             variant="secondary"
-            text="Cancel"
+            text={t('buttons.cancel')}
             className="h-9 w-fit"
             onClick={() => {
               reset();
@@ -132,7 +128,7 @@ function WebhooksModalInner({
           <Button
             type="submit"
             variant="primary"
-            text="Save webhooks"
+            text={t('buttons.save-webhooks')}
             className="h-9 w-fit"
             disabled={!isDirty}
           />
@@ -237,6 +233,8 @@ export function WebhookSelect({
 }
 
 const NoWebhooksFound = () => {
+const t = useTranslations("link-webhooks-modal");
+
   const { slug } = useWorkspace();
 
   return (
@@ -244,15 +242,13 @@ const NoWebhooksFound = () => {
       <div className="flex items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50 p-3">
         <Webhook className="size-6 text-neutral-700" />
       </div>
-      <p className="mt-2 font-medium text-neutral-950">No webhooks found</p>
-      <p className="mx-auto mt-1 w-full max-w-[180px] text-neutral-700">
-        Add a webhook to receive a click event when someone clicks your link.
-      </p>
+      <p className="mt-2 font-medium text-neutral-950">{t('empty-state.no-webhooks-title')}</p>
+      <p className="mx-auto mt-1 w-full max-w-[180px] text-neutral-700">{t('empty-state.no-webhooks-description')}</p>
       <div>
         <Button
           className="mt-1 h-8"
           onClick={() => window.open(`/${slug}/settings/webhooks`, "_blank")}
-          text="Add webhook"
+          text={t('buttons.add-webhook')}
         />
       </div>
     </div>

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { onboardPartnerAction } from "@/lib/actions/partners/onboard-partner";
 import { onboardPartnerSchema } from "@/lib/zod/schemas/partners";
@@ -41,6 +43,8 @@ export function OnboardingForm({
     >
   > | null;
 }) {
+const t = useTranslations("partner-onboarding-form");
+
   const router = useRouter();
   const { isMobile } = useMediaQuery();
   const [accountCreated, setAccountCreated] = useState(false);
@@ -102,7 +106,7 @@ export function OnboardingForm({
       className="flex w-full flex-col gap-4 text-left"
     >
       <label>
-        <span className="text-sm font-medium text-neutral-800">Full Name</span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.full-name')}</span>
         <input
           type="text"
           className={cn(
@@ -119,9 +123,7 @@ export function OnboardingForm({
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">
-          Profile Image
-        </span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.profile-image')}</span>
         <div className="flex items-center gap-5">
           <Controller
             control={control}
@@ -152,18 +154,14 @@ export function OnboardingForm({
                 buttonVariants({ variant: "secondary" }),
                 "flex h-7 w-fit cursor-pointer items-center rounded-md border px-2 text-xs",
               )}
-            >
-              Upload image
-            </div>
-            <p className="mt-1.5 text-xs text-neutral-500">
-              Recommended size: 160x160px
-            </p>
+            >{t('buttons.upload-image')}</div>
+            <p className="mt-1.5 text-xs text-neutral-500">{t('descriptions.recommended-image-size')}</p>
           </div>
         </div>
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">Country</span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.country')}</span>
         <Controller
           control={control}
           name="country"
@@ -180,15 +178,13 @@ export function OnboardingForm({
             />
           )}
         />
-        <p className="mt-1.5 text-xs text-neutral-500">
-          Your country cannot be changed once set.
-        </p>
+        <p className="mt-1.5 text-xs text-neutral-500">{t('descriptions.country-immutable-warning')}</p>
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">
-          Description
-          <span className="font-normal text-neutral-500"> (optional)</span>
+        <span className="text-sm font-medium text-neutral-800">{t.rich('labels.description-with-optional', {
+      component0: (chunks) => <span className="font-normal text-neutral-500">{chunks}</span>
+    })}
         </span>
         <ReactTextareaAutosize
           className={cn(
@@ -197,7 +193,7 @@ export function OnboardingForm({
               ? "border-red-300 pr-10 text-red-900 placeholder-red-300 focus:border-red-500 focus:ring-red-500"
               : "border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:ring-neutral-500",
           )}
-          placeholder="Tell us about the kind of content you create – e.g. tech, travel, fashion, etc."
+          placeholder={t('placeholders.description-content-types')}
           minRows={3}
           onKeyDown={handleKeyDown}
           {...register("description")}
@@ -206,9 +202,7 @@ export function OnboardingForm({
 
       <LayoutGroup>
         <div>
-          <span className="text-sm font-medium text-neutral-800">
-            Profile Type
-          </span>
+          <span className="text-sm font-medium text-neutral-800">{t('labels.profile-type')}</span>
           <div className="mt-2">
             <ToggleGroup
               options={[
@@ -256,9 +250,7 @@ export function OnboardingForm({
               }}
             >
               <label>
-                <span className="text-sm font-medium text-neutral-800">
-                  Legal company name
-                </span>
+                <span className="text-sm font-medium text-neutral-800">{t('labels.legal-company-name')}</span>
                 <input
                   type="text"
                   className={cn(
@@ -272,9 +264,7 @@ export function OnboardingForm({
                     required: profileType === "company",
                   })}
                 />
-                <p className="mt-1.5 text-xs text-neutral-500">
-                  This cannot be changed once set.
-                </p>
+                <p className="mt-1.5 text-xs text-neutral-500">{t('descriptions.company-name-immutable-warning')}</p>
               </label>
             </motion.div>
           )}
@@ -283,7 +273,7 @@ export function OnboardingForm({
         <motion.div layout>
           <Button
             type="submit"
-            text="Continue"
+            text={t('buttons.continue')}
             className="mt-2"
             loading={isPending || isSubmitting || isSubmitSuccessful}
           />

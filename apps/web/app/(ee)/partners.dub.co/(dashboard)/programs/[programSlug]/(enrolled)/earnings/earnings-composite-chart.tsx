@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { DUB_PARTNERS_ANALYTICS_INTERVAL } from "@/lib/analytics/constants";
 import { formatDateTooltip } from "@/lib/analytics/format-date-tooltip";
@@ -43,6 +45,8 @@ const EVENT_TYPE_LINE_COLORS = {
 const MAX_LINES = LINE_COLORS.length;
 
 export function EarningsCompositeChart() {
+const t = useTranslations("earnings-composite-chart");
+
   const { queryParams, searchParamsObj } = useRouterStuff();
 
   const {
@@ -108,7 +112,7 @@ export function EarningsCompositeChart() {
       <div className="rounded-lg border border-neutral-200 p-6">
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-neutral-500">Total Earnings</span>
+            <span className="text-sm text-neutral-500">{t('labels.total-earnings')}</span>
             <div className="mt-1">
               {total !== undefined ? (
                 <NumberFlow
@@ -136,7 +140,7 @@ export function EarningsCompositeChart() {
                 label: (
                   <div className="flex items-center gap-1.5 text-neutral-600">
                     <Hyperlink className="size-4" />
-                    <span className="text-sm">Link</span>
+                    <span className="text-sm">{t('toggle-options.link')}</span>
                   </div>
                 ),
                 value: "linkId",
@@ -145,7 +149,7 @@ export function EarningsCompositeChart() {
                 label: (
                   <div className="flex items-center gap-1.5 text-neutral-600">
                     <Sliders className="size-4" />
-                    <span className="text-sm">Type</span>
+                    <span className="text-sm">{t('toggle-options.type')}</span>
                   </div>
                 ),
                 value: "type",

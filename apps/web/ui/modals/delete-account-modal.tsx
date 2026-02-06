@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Avatar, Button, Modal } from "@dub/ui";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -17,6 +18,8 @@ function DeleteAccountModal({
   showDeleteAccountModal: boolean;
   setShowDeleteAccountModal: Dispatch<SetStateAction<boolean>>;
 }) {
+const t = useTranslations("delete-account-modal");
+
   const router = useRouter();
   const { data: session, update } = useSession();
   const [deleting, setDeleting] = useState(false);
@@ -53,11 +56,8 @@ function DeleteAccountModal({
     >
       <div className="flex flex-col items-center justify-center space-y-3 border-b border-neutral-200 px-4 py-4 pt-8 sm:px-16">
         <Avatar user={session?.user} />
-        <h3 className="text-lg font-medium">Delete Account</h3>
-        <p className="text-center text-sm text-neutral-500">
-          Warning: This will permanently delete your account, all your
-          workspaces, and all your short links.
-        </p>
+        <h3 className="text-lg font-medium">{t('headings.delete-account')}</h3>
+        <p className="text-center text-sm text-neutral-500">{t('warnings.permanent-deletion')}</p>
       </div>
 
       <form
@@ -75,13 +75,10 @@ function DeleteAccountModal({
           <label
             htmlFor="verification"
             className="block text-sm text-neutral-700"
-          >
-            To verify, type{" "}
-            <span className="font-semibold text-black">
-              confirm delete account
-            </span>{" "}
-            below
-          </label>
+          >{t.rich('labels.verification-instruction', {
+      component0: (chunks) => <span className="font-semibold text-black">{chunks}</span>
+    })}
+            </label>
           <div className="relative mt-1 rounded-md shadow-sm">
             <input
               type="text"
@@ -97,7 +94,7 @@ function DeleteAccountModal({
         </div>
 
         <Button
-          text="Confirm delete account"
+          text={t('buttons.confirm-delete')}
           variant="danger"
           loading={deleting}
         />

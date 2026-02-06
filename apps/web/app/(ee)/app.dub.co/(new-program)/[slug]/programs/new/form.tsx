@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { onboardProgramAction } from "@/lib/actions/partners/onboard-program";
 import { getLinkStructureOptions } from "@/lib/partners/get-link-structure-options";
@@ -27,6 +29,8 @@ import { toast } from "sonner";
 import useSWRImmutable from "swr/immutable";
 
 export function Form() {
+const t = useTranslations("program-creation-form");
+
   const router = useRouter();
   const { isMobile } = useMediaQuery();
   const [isUploading, setIsUploading] = useState(false);
@@ -127,27 +131,19 @@ export function Form() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
       <div>
-        <label className="block text-sm font-medium text-neutral-800">
-          Company name
-        </label>
-        <p className="mb-4 mt-1 text-sm text-neutral-600">
-          The name of the company you're setting up the program for
-        </p>
+        <label className="block text-sm font-medium text-neutral-800">{t('labels.company-name')}</label>
+        <p className="mb-4 mt-1 text-sm text-neutral-600">{t('descriptions.company-name')}</p>
         <Input
           {...register("name", { required: true })}
-          placeholder="Acme"
+          placeholder={t('placeholders.company-name')}
           autoFocus={!isMobile}
           className="mt-2 max-w-full"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-neutral-800">
-          Logo
-        </label>
-        <p className="mb-4 mt-1 text-sm text-neutral-600">
-          A square logo that will be used in various parts of your program
-        </p>
+        <label className="block text-sm font-medium text-neutral-800">{t('labels.logo')}</label>
+        <p className="mb-4 mt-1 text-sm text-neutral-600">{t('descriptions.logo')}</p>
         <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 p-1">
           <Controller
             control={control}
@@ -174,24 +170,18 @@ export function Form() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-base font-medium text-neutral-900">
-            Referral link
-          </h2>
-          <p className="text-sm font-normal text-neutral-600">
-            Set the custom domain and destination URL for your referral links
-          </p>
+          <h2 className="text-base font-medium text-neutral-900">{t('headings.referral-link')}</h2>
+          <p className="text-sm font-normal text-neutral-600">{t('descriptions.referral-link-setup')}</p>
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center gap-x-2">
-            <label className="block text-sm font-medium text-neutral-800">
-              Custom domain
-            </label>
+            <label className="block text-sm font-medium text-neutral-800">{t('labels.custom-domain')}</label>
 
             <InfoTooltip
               content={
                 <SimpleTooltipContent
-                  title="A connected domain or sub-domain is required to create a program."
+                  title={t('tooltips.domain-requirement')}
                   cta="Learn more"
                   href="https://dub.co/help/article/choosing-a-custom-domain"
                 />
@@ -204,9 +194,7 @@ export function Form() {
             setSelectedDomain={(domain) => setValue("domain", domain)}
           />
 
-          <p className="text-xs font-normal text-neutral-500">
-            Custom domain that will be used for your program's referral links
-          </p>
+          <p className="text-xs font-normal text-neutral-500">{t('descriptions.custom-domain')}</p>
         </div>
 
         <AnimatePresence>
@@ -227,19 +215,14 @@ export function Form() {
         </AnimatePresence>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-neutral-800">
-            Destination URL
-          </label>
+          <label className="block text-sm font-medium text-neutral-800">{t('labels.destination-url')}</label>
           <Input
             {...register("url", { required: true })}
             type="url"
-            placeholder="https://dub.co"
+            placeholder={t('placeholders.destination-url')}
             className="max-w-full"
           />
-          <p className="text-xs font-normal text-neutral-500">
-            Where people will be redirected to when they click on your program's
-            referral links
-          </p>
+          <p className="text-xs font-normal text-neutral-500">{t('descriptions.destination-url')}</p>
         </div>
       </div>
 
@@ -253,9 +236,7 @@ export function Form() {
             transition={{ duration: 0.2 }}
             className="space-y-2"
           >
-            <h2 className="text-base font-medium text-neutral-900">
-              Referral link preview
-            </h2>
+            <h2 className="text-base font-medium text-neutral-900">{t('headings.referral-link-preview')}</h2>
 
             <div className="rounded-2xl bg-neutral-50 p-2">
               <div className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-4">
@@ -301,7 +282,7 @@ export function Form() {
       </AnimatePresence>
 
       <Button
-        text="Continue"
+        text={t('buttons.continue')}
         className="w-full"
         loading={isSubmitting || isPending || hasSubmitted}
         disabled={buttonDisabled}

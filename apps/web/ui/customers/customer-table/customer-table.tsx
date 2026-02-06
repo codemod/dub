@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { getPlanCapabilities } from "@/lib/plan-capabilities";
 import useCustomersCount from "@/lib/swr/use-customers-count";
@@ -52,6 +54,8 @@ type ColumnMeta = {
 };
 
 export function CustomerTable() {
+const t = useTranslations("customer-table");
+
   const { id: workspaceId, slug: workspaceSlug, plan } = useWorkspace();
 
   const { canManageCustomers } = getPlanCapabilities(plan);
@@ -132,7 +136,7 @@ export function CustomerTable() {
               <div className="flex items-center gap-2">
                 {country && (
                   <img
-                    alt={`${country} flag`}
+                    alt={t('accessibility.country-flag-alt', { "country": country })}
                     src={`https://hatscripts.github.io/circle-flags/flags/${country.toLowerCase()}.svg`}
                     className="size-4 shrink-0"
                   />
@@ -157,7 +161,7 @@ export function CustomerTable() {
                   trailingZeroDisplay: "stripIfInteger",
                 })}
               </span>
-              <span className="text-neutral-400">USD</span>
+              <span className="text-neutral-400">{t('currency.usd-label')}</span>
             </div>
           ),
         },
@@ -275,7 +279,7 @@ export function CustomerTable() {
             onRemove={onRemove}
           />
           <SearchBoxPersisted
-            placeholder="Search by email, name, or external ID"
+            placeholder={t('search.placeholder')}
             inputClassName="md:w-[21rem]"
           />
         </div>
@@ -311,26 +315,21 @@ export function CustomerTable() {
                       src="https://assets.dub.co/misc/customer-screenshot.jpg"
                       fill
                       className="object-contain object-top"
-                      alt="Customer overview screenshot"
+                      alt={t('accessibility.customer-screenshot-alt')}
                       draggable={false}
                     />
                   </div>
                 </div>
                 <div className="relative -mt-4 flex flex-col items-center justify-center">
-                  <span className="text-lg font-semibold text-neutral-700">
-                    Customer Insights
-                  </span>
-                  <p className="mt-3 max-w-sm text-pretty text-sm text-neutral-500">
-                    Want to see more details about your customers' LTV, country
-                    breakdown etc.? Upgrade to our Business Plan to get deeper,
-                    real-time customer insights.{" "}
-                    <a
+                  <span className="text-lg font-semibold text-neutral-700">{t('upgrade-overlay.heading')}</span>
+                  <p className="mt-3 max-w-sm text-pretty text-sm text-neutral-500">{t.rich('upgrade-overlay.description', {
+      component0: (chunks) => <a
                       href="https://dub.co/help/article/customer-insights"
                       target="_blank"
                       className="underline underline-offset-2 hover:text-neutral-800"
-                    >
-                      Learn more ↗
-                    </a>
+                    >{chunks}</a>
+    })}
+                    
                   </p>
                   <div className="mt-4">
                     <Link
@@ -340,9 +339,7 @@ export function CustomerTable() {
                         "flex h-8 items-center justify-center gap-2 rounded-md border px-4 text-sm",
                       )}
                     >
-                      <span className="bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">
-                        Upgrade to Business
-                      </span>
+                      <span className="bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">{t('upgrade-overlay.button-text')}</span>
                     </Link>
                   </div>
                 </div>
@@ -353,12 +350,8 @@ export function CustomerTable() {
         </Table>
       ) : (
         <AnimatedEmptyState
-          title={`No customers ${isFiltered ? "found" : "yet"}`}
-          description={
-            isFiltered
-              ? "No customers found for the selected filters. Adjust your filters to refine your search results."
-              : "No customers have been recorded for your workspace yet. Learn how to track your first customer."
-          }
+          title={t('empty-state.title')}
+          description={isFiltered ? t('empty-state.description_0') : t('empty-state.description_1')}
           {...(!isFiltered && {
             learnMoreHref: "https://dub.co/help/article/customer-insights",
             learnMoreText: "Read the guide",
@@ -376,6 +369,8 @@ export function CustomerTable() {
 }
 
 function RowMenuButton({ row }: { row: Row<CustomerProps> }) {
+const t = useTranslations("customer-table");
+
   const [isOpen, setIsOpen] = useState(false);
 
   const [, copyToClipboard] = useCopyToClipboard();
@@ -398,9 +393,7 @@ function RowMenuButton({ row }: { row: Row<CustomerProps> }) {
                     });
                     setIsOpen(false);
                   }}
-                >
-                  Copy external ID
-                </MenuItem>
+                >{t('context-menu.copy-external-id')}</MenuItem>
               )}
               {row.original.email && (
                 <MenuItem
@@ -412,9 +405,7 @@ function RowMenuButton({ row }: { row: Row<CustomerProps> }) {
                     });
                     setIsOpen(false);
                   }}
-                >
-                  Copy email
-                </MenuItem>
+                >{t('context-menu.copy-email')}</MenuItem>
               )}
             </Command.List>
           </Command>

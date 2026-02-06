@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import {
   ANALYTICS_SALE_UNIT,
@@ -92,6 +94,8 @@ export default function AnalyticsProvider({
   adminPage?: boolean;
   dashboardProps?: AnalyticsDashboardProps;
 }>) {
+const t = useTranslations("analytics-provider");
+
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { id: workspaceId, slug } = useWorkspace();
@@ -292,7 +296,7 @@ export default function AnalyticsProvider({
           ) {
             toast.custom(() => (
               <UpgradeRequiredToast
-                title="Upgrade for more analytics"
+                title={t('upgrade.toast-title')}
                 message={errorMessage}
               />
             ));
