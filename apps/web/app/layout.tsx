@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { geistMono, inter, satoshi } from "@/styles/fonts";
 import "@/styles/globals.css";
 import { cn, constructMetadata } from "@dub/utils";
@@ -11,6 +12,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+const t = useTranslations("root-layout");
+
   return (
     <html
       lang="en"
@@ -20,21 +23,7 @@ export default function RootLayout({
         <RootProviders>{children}</RootProviders>
 
         <Script id="set-theme" strategy="beforeInteractive">
-          {`
-          (() => {
-            // Only run on referrals embed page for now
-            if (window.location.pathname !== '/embed/referrals') return;
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const theme = urlParams.get('theme');
-
-            if (theme === 'dark' || (theme === 'system' && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-              document.body.classList.add("dark");
-            } else {
-              document.body.classList.remove("dark");
-            }
-          })();
-        `}
+          {t('scripts.theme-detection-embed')}
         </Script>
       </body>
     </html>

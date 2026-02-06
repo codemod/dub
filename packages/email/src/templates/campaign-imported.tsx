@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { DUB_WORDMARK } from "@dub/utils";
 import {
   Body,
@@ -35,29 +36,29 @@ export function CampaignImported({
     name: string;
   };
 }) {
+const t = useTranslations("campaign-imported-email");
+
   return (
     <Html>
       <Head />
-      <Preview>Your {provider} campaign has been imported</Preview>
+      <Preview>{t('preview.campaign-imported', { "provider": provider })}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mb-8 mt-6">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt={t('alt.dub-logo')} />
             </Section>
-            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
-              Your {provider} campaign has been imported
-            </Heading>
-            <Text className="text-sm leading-6 text-black">
-              We have successfully imported your {provider} campaign{" "}
-              <Link
+            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">{t('headings.campaign-imported', { "provider": provider })}</Heading>
+            <Text className="text-sm leading-6 text-black">{t.rich('messages.import-success', {
+      provider,
+      programName,
+      component0: (chunks) => <Link
                 href={`https://app.dub.co/${workspace.slug}/programs/${program.id}/partners`}
                 className="font-medium text-blue-600 no-underline"
               >
-                {program.name}↗
-              </Link>{" "}
-              into Dub.
-            </Text>
+                </Link>
+    })}
+              </Text>
             <Footer email={email} />
           </Container>
         </Body>

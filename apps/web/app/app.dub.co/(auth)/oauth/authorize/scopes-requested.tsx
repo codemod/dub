@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { OAUTH_SCOPE_DESCRIPTIONS } from "@/lib/api/oauth/constants";
 import { consolidateScopes } from "@/lib/api/tokens/scopes";
@@ -9,6 +11,8 @@ interface ScopesProps {
 }
 
 export const ScopesRequested = ({ scopes }: ScopesProps) => {
+const t = useTranslations("oauth-scopes-requested");
+
   // Add default scopes if not present
   if (!scopes.includes("user.read")) {
     scopes.push("user.read");
@@ -35,7 +39,7 @@ export const ScopesRequested = ({ scopes }: ScopesProps) => {
 
   return (
     <>
-      <span className="text-neutral-600">Grant permissions:</span>
+      <span className="text-neutral-600">{t('labels.grant-permissions')}</span>
       <ul className="text-md space-y-1">
         {scopeWithDescriptions.map((scope) => {
           return (

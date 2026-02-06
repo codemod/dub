@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { DUB_WORDMARK } from "@dub/utils";
 import {
   Body,
@@ -21,36 +22,28 @@ export function LoginLink({
   email: string;
   url: string;
 }) {
+const t = useTranslations("login-link-email");
+
   return (
     <Html>
       <Head />
-      <Preview>Your Dub Login Link</Preview>
+      <Preview>{t('preview.login-link')}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
           <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
             <Section className="mt-8">
-              <Img src={DUB_WORDMARK} height="32" alt="Dub" />
+              <Img src={DUB_WORDMARK} height="32" alt={t('alt.dub-logo')} />
             </Section>
-            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">
-              Your Login Link
-            </Heading>
-            <Text className="text-sm leading-6 text-black">
-              Welcome to Dub!
-            </Text>
-            <Text className="text-sm leading-6 text-black">
-              Please click the magic link below to sign in to your account.
-            </Text>
+            <Heading className="mx-0 my-7 p-0 text-lg font-medium text-black">{t('headings.login-link')}</Heading>
+            <Text className="text-sm leading-6 text-black">{t('messages.welcome')}</Text>
+            <Text className="text-sm leading-6 text-black">{t('messages.magic-link-instruction')}</Text>
             <Section className="my-8">
               <Link
                 className="rounded-lg bg-black px-6 py-3 text-center text-[12px] font-semibold text-white no-underline"
                 href={url}
-              >
-                Sign in
-              </Link>
+              >{t('buttons.sign-in')}</Link>
             </Section>
-            <Text className="text-sm leading-6 text-black">
-              or copy and paste this URL into your browser:
-            </Text>
+            <Text className="text-sm leading-6 text-black">{t('messages.copy-url-instruction')}</Text>
             <Text className="max-w-sm flex-wrap break-words font-medium text-purple-600 no-underline">
               {url.replace(/^https?:\/\//, "")}
             </Text>

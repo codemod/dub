@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { createProgramApplicationAction } from "@/lib/actions/partners/create-program-application";
 import { Program } from "@dub/prisma/client";
@@ -30,6 +32,8 @@ export function ProgramApplicationForm({
     "id" | "slug" | "name" | "termsUrl" | "ageVerification"
   >;
 }) {
+const t = useTranslations("partner-application-form");
+
   const { isMobile } = useMediaQuery();
   const router = useRouter();
   const { data: session } = useSession();
@@ -96,7 +100,7 @@ export function ProgramApplicationForm({
       className="flex flex-col gap-6"
     >
       <label>
-        <span className="text-sm font-medium text-neutral-800">Name</span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.name')}</span>
         <input
           type="text"
           className={cn(
@@ -105,7 +109,7 @@ export function ProgramApplicationForm({
               ? "border-red-400 pr-10 text-red-900 placeholder-red-300 focus:border-red-500 focus:ring-red-500"
               : "border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-[var(--brand)] focus:ring-[var(--brand)]",
           )}
-          placeholder="Acme, Inc."
+          placeholder={t('placeholders.company-name')}
           autoFocus={!isMobile}
           {...register("name", {
             required: true,
@@ -114,7 +118,7 @@ export function ProgramApplicationForm({
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">Email</span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.email')}</span>
         <input
           type="email"
           className={cn(
@@ -123,7 +127,7 @@ export function ProgramApplicationForm({
               ? "border-red-400 pr-10 text-red-900 placeholder-red-300 focus:border-red-500 focus:ring-red-500"
               : "border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-[var(--brand)] focus:ring-[var(--brand)]",
           )}
-          placeholder="panic@thedis.co"
+          placeholder={t('placeholders.email-address')}
           {...register("email", {
             required: true,
           })}
@@ -131,9 +135,7 @@ export function ProgramApplicationForm({
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">
-          Website / Social media channel
-        </span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.website-social-channel')}</span>
         <input
           type="text"
           className={cn(
@@ -142,7 +144,7 @@ export function ProgramApplicationForm({
               ? "border-red-400 pr-10 text-red-900 placeholder-red-300 focus:border-red-500 focus:ring-red-500"
               : "border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-[var(--brand)] focus:ring-[var(--brand)]",
           )}
-          placeholder="https://example.com"
+          placeholder={t('placeholders.website-url')}
           {...register("website", {
             required: true,
           })}
@@ -150,9 +152,7 @@ export function ProgramApplicationForm({
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">
-          How do you plan to promote {program.name}?
-        </span>
+        <span className="text-sm font-medium text-neutral-800">{t('labels.promotion-plan', { "programName": program.name })}</span>
         <ReactTextareaAutosize
           className={cn(
             "mt-2 block max-h-48 min-h-12 w-full rounded-md focus:outline-none sm:text-sm",
@@ -167,9 +167,9 @@ export function ProgramApplicationForm({
       </label>
 
       <label>
-        <span className="text-sm font-medium text-neutral-800">
-          Any additional questions or comments?
-          <span className="font-normal text-neutral-500"> (optional)</span>
+        <span className="text-sm font-medium text-neutral-800">{t.rich('labels.additional-comments', {
+      component0: (chunks) => <span className="font-normal text-neutral-500">{chunks}</span>
+    })}
         </span>
         <ReactTextareaAutosize
           className={cn(
@@ -197,9 +197,7 @@ export function ProgramApplicationForm({
               required: true,
             })}
           />
-          <label htmlFor="ageVerification" className="text-sm text-neutral-800">
-            I'm {program.ageVerification} years or older
-          </label>
+          <label htmlFor="ageVerification" className="text-sm text-neutral-800">{t('checkboxes.age-verification', { "programAgeVerification": program.ageVerification })}</label>
         </div>
       )}
 
@@ -214,22 +212,23 @@ export function ProgramApplicationForm({
             )}
             {...register("termsAgreement", { required: true })}
           />
-          <label htmlFor="termsAgreement" className="text-sm text-neutral-800">
-            I agree to the{" "}
-            <a
+          <label htmlFor="termsAgreement" className="text-sm text-neutral-800">{t.rich('checkboxes.terms-agreement', {
+      programName,
+      component0: (chunks) => <a
               href={program.termsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--brand)] underline hover:opacity-80"
             >
-              {program.name} Partner Program Terms ↗
-            </a>
+              </a>
+    })}
+            
           </label>
         </div>
       )}
 
       <Button
-        text="Submit application"
+        text={t('buttons.submit-application')}
         className="mt-4 enabled:border-[var(--brand)] enabled:bg-[var(--brand)] enabled:hover:bg-[var(--brand)] enabled:hover:ring-[var(--brand-ring)]"
         loading={isLoading}
       />

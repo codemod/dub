@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+
 
 import { addProgramResourceAction } from "@/lib/actions/partners/program-resources/add-program-resource";
 import useProgramResources from "@/lib/swr/use-program-resources";
@@ -46,6 +48,8 @@ function AddColorModal(props: AddColorModalProps) {
 const DEFAULT_COLORS = ["#dc2626", "#84cc16", "#14b8a6", "#0ea5e9", "#d946ef"];
 
 function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
+const t = useTranslations("add-color-modal");
+
   const { programId } = useParams();
   const { id: workspaceId } = useWorkspace();
   const { mutate } = useProgramResources({
@@ -104,7 +108,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
   return (
     <>
       <div className="space-y-2 border-b border-neutral-200 p-4 sm:p-6">
-        <h3 className="text-lg font-medium leading-none">Add color</h3>
+        <h3 className="text-lg font-medium leading-none">{t('headings.title')}</h3>
       </div>
 
       <form
@@ -121,9 +125,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
         <div className="bg-neutral-50 p-4 sm:p-6">
           <div className="space-y-4">
             <div>
-              <span className="mb-1 block text-sm font-medium text-neutral-700">
-                Color
-              </span>
+              <span className="mb-1 block text-sm font-medium text-neutral-700">{t('labels.color-picker')}</span>
               <div className="flex justify-center [&_.react-colorful]:h-[180px] [&_.react-colorful]:w-full">
                 <HexColorPicker
                   color={selectedColor}
@@ -135,9 +137,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
             </div>
 
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-neutral-700">
-                Hex
-              </span>
+              <span className="mb-1 block text-sm font-medium text-neutral-700">{t('labels.hex-input')}</span>
               <input
                 type="text"
                 value={hexInputValue}
@@ -161,9 +161,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
             </label>
 
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-neutral-700">
-                Color name
-              </span>
+              <span className="mb-1 block text-sm font-medium text-neutral-700">{t('labels.color-name')}</span>
               <input
                 id="name"
                 type="text"
@@ -187,7 +185,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
           <Button
             onClick={() => setShowAddColorModal(false)}
             variant="secondary"
-            text="Cancel"
+            text={t('buttons.cancel')}
             className="h-8 w-fit px-3"
             type="button"
           />
@@ -195,7 +193,7 @@ function AddColorModalInner({ setShowAddColorModal }: AddColorModalProps) {
             type="submit"
             autoFocus
             loading={isSubmitting || isSubmitSuccessful}
-            text="Add Color"
+            text={t('buttons.add-color')}
             className="h-8 w-fit px-3"
           />
         </div>

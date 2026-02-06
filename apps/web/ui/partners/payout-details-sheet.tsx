@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { PAYOUTS_SHEET_ITEMS_LIMIT } from "@/lib/partners/constants";
 import useWorkspace from "@/lib/swr/use-workspace";
 import { CommissionResponse, PayoutResponse } from "@/lib/types";
@@ -41,6 +42,8 @@ function PayoutDetailsSheetContent({
   payout,
   setIsOpen,
 }: PayoutDetailsSheetProps) {
+const t = useTranslations("payout-details-sheet");
+
   const { id: workspaceId, slug } = useWorkspace();
   const { programId } = useParams() as { programId: string };
 
@@ -132,9 +135,7 @@ function PayoutDetailsSheetContent({
 
             <div className="flex flex-col">
               <span className="w-44 truncate text-sm text-neutral-700">
-                {row.original.type === "click"
-                  ? `${row.original.quantity} ${pluralize("click", row.original.quantity)}`
-                  : row.original.customer.email || row.original.customer.name}
+                {row.original.type === "click" ? t('table.commission-details_0') : row.original.customer.email || row.original.customer.name}
               </span>
               <span className="text-xs text-neutral-500">
                 {formatDateTime(row.original.createdAt)}
@@ -190,8 +191,7 @@ function PayoutDetailsSheetContent({
     <div className="flex h-full flex-col">
       <div className="sticky top-0 z-10 flex items-start justify-between border-b border-neutral-200 bg-white p-6">
         <Sheet.Title className="text-xl font-semibold">
-          {capitalize(payout.status)} payout
-        </Sheet.Title>
+          {capitalize(payout.status)}{t('headings.payout-status')}</Sheet.Title>
         <Sheet.Close asChild>
           <Button
             variant="outline"
@@ -202,9 +202,7 @@ function PayoutDetailsSheetContent({
       </div>
       <div className="flex-1 overflow-y-auto">
         <div className="flex flex-col gap-4 p-6">
-          <div className="text-base font-medium text-neutral-900">
-            Invoice details
-          </div>
+          <div className="text-base font-medium text-neutral-900">{t('sections.invoice-details')}</div>
           <div className="grid grid-cols-2 gap-3 text-sm">
             {Object.entries(invoiceData).map(([key, value]) => (
               <Fragment key={key}>
@@ -234,9 +232,7 @@ function PayoutDetailsSheetContent({
                   buttonVariants({ variant: "secondary" }),
                   "flex h-7 items-center rounded-lg border px-2 text-sm",
                 )}
-              >
-                View all
-              </Link>
+              >{t('buttons.view-all')}</Link>
             </div>
           </>
         ) : null}

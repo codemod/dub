@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cn, truncate } from "@dub/utils";
 import { Command, useCommandState } from "cmdk";
 import { ChevronDown, ListFilter } from "lucide-react";
@@ -50,6 +51,8 @@ export function FilterSelect({
   emptyState,
   className,
 }: FilterSelectProps) {
+const t = useTranslations("filter-select");
+
   const { isMobile } = useMediaQuery();
 
   // Track main list container/dimensions to maintain size for loading spinner
@@ -205,9 +208,7 @@ export function FilterSelect({
                 }}
               />
               {!selectedFilter && (
-                <kbd className="mr-2 hidden shrink-0 rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs font-light text-neutral-500 md:block">
-                  F
-                </kbd>
+                <kbd className="mr-2 hidden shrink-0 rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs font-light text-neutral-500 md:block">{t('keyboard-shortcuts.filter-key')}</kbd>
               )}
             </div>
             <FilterScroll key={selectedFilterKey} ref={listContainer}>
@@ -429,12 +430,16 @@ const CommandEmpty = ({
   search: string;
   askAI?: boolean;
 }>) => {
+const t = useTranslations("filter-select");
+
   if (askAI && search) {
     return (
       <Command.Empty className="flex min-w-[180px] items-center space-x-2 rounded-md bg-neutral-100 px-3 py-2">
         <Magic className="h-4 w-4" />
-        <p className="text-center text-sm text-neutral-600">
-          Ask AI <span className="text-black">"{search}"</span>
+        <p className="text-center text-sm text-neutral-600">{t.rich('ai.ask-with-search-term', {
+      search,
+      component0: (chunks) => <span className="text-black">{chunks}</span>
+    })}
         </p>
       </Command.Empty>
     );
