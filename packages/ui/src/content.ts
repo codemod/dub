@@ -1,30 +1,28 @@
 import { ElementType } from "react";
-import {
-  Book2Fill,
-  BulletListFill,
-  DiamondTurnRightFill,
-  DubAnalyticsIcon,
-  DubLinksIcon,
-  DubPartnersIcon,
-  FeatherFill,
-  Github,
-  Go,
-  HeadsetFill,
-  HeartFill,
-  HexadecagonStar,
-  LinkedIn,
-  MicrophoneFill,
-  Php,
-  ProductHunt,
-  Python,
-  Raycast,
-  Ruby,
-  Toggle2Fill,
-  Twitter,
-  Typescript,
-  UsersFill,
-  YouTube,
-} from "./icons";
+import { Book2Fill } from "./icons/nucleo/book2-fill";
+import { BulletListFill } from "./icons/nucleo/bullet-list-fill";
+import { DiamondTurnRightFill } from "./icons/nucleo/diamond-turn-right-fill";
+import { DubAnalyticsIcon } from "./icons/dub-analytics";
+import { DubLinksIcon } from "./icons/dub-links";
+import { DubPartnersIcon } from "./icons/dub-partners";
+import { FeatherFill } from "./icons/nucleo/feather-fill";
+import { Github } from "./icons/github";
+import { Go } from "./icons/go";
+import { HeadsetFill } from "./icons/nucleo/headset-fill";
+import { HeartFill } from "./icons/nucleo/heart-fill";
+import { HexadecagonStar } from "./icons/nucleo/hexadecagon-star";
+import { LinkedIn } from "./icons/linkedin";
+import { MicrophoneFill } from "./icons/nucleo/microphone-fill";
+import { Php } from "./icons/php";
+import { ProductHunt } from "./icons/product-hunt";
+import { Python } from "./icons/python";
+import { Raycast } from "./icons/raycast";
+import { Ruby } from "./icons/ruby";
+import { Toggle2Fill } from "./icons/nucleo/toggle2-fill";
+import { Twitter } from "./icons/twitter";
+import { Typescript } from "./icons/typescript";
+import { UsersFill } from "./icons/nucleo/users-fill";
+import { YouTube } from "./icons/youtube";
 import { DubApiIcon } from "./icons/dub-api";
 import { Elxo } from "./icons/elxo";
 

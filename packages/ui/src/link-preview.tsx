@@ -6,8 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
 import useSWR from "swr";
 import { useDebounce } from "use-debounce";
-import { useMediaQuery } from "./hooks";
-import { LoadingCircle, Photo } from "./icons";
+import { useMediaQuery } from "./hooks/use-media-query";
+import { LoadingCircle } from "./icons/loading-circle";
+import Photo from "./icons/photo";
 
 export function LinkPreview({ defaultUrl }: { defaultUrl?: string }) {
   const searchParams = useSearchParams();

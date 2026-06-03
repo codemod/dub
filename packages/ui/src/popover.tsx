@@ -4,7 +4,7 @@ import { cn } from "@dub/utils";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { PropsWithChildren, ReactNode, WheelEventHandler } from "react";
 import { Drawer } from "vaul";
-import { useMediaQuery } from "./hooks";
+import { useMediaQuery } from "./hooks/use-media-query";
 
 export type PopoverProps = PropsWithChildren<{
   content: ReactNode | string;

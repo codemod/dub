@@ -2,11 +2,9 @@ import { cn } from "@dub/utils";
 import { enUS } from "date-fns/locale";
 import { PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
 import { SelectRangeEventHandler } from "react-day-picker";
-import {
-  useKeyboardShortcut,
-  useMediaQuery,
-  useScrollProgress,
-} from "../hooks";
+import { useKeyboardShortcut } from "../hooks/use-keyboard-shortcut";
+import { useMediaQuery } from "../hooks/use-media-query";
+import { useScrollProgress } from "../hooks/use-scroll-progress";
 import { Popover } from "../popover";
 import { Calendar as CalendarPrimitive } from "./calendar";
 import { Presets } from "./presets";

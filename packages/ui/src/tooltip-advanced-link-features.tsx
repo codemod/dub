@@ -1,4 +1,8 @@
-import { Earth, Incognito, InputPasswordPointer, Timer2, Views } from "./icons";
+import { Earth } from "./icons/nucleo/earth";
+import { Incognito } from "./icons/nucleo/incognito";
+import { InputPasswordPointer } from "./icons/nucleo/input-password-pointer";
+import { Timer2 } from "./icons/nucleo/timer2";
+import { Views } from "./icons/nucleo/views";
 
 const advancedLinkFeatures = [
   {

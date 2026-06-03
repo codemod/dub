@@ -1,7 +1,8 @@
 import { cn } from "@dub/utils";
 import { AlertCircle } from "lucide-react";
 import React, { useCallback, useState } from "react";
-import { Eye, EyeSlash } from "./icons";
+import { Eye } from "./icons/nucleo/eye";
+import { EyeSlash } from "./icons/nucleo/eye-slash";
 
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {

@@ -3,7 +3,7 @@
 import { cn } from "@dub/utils";
 import { ReactNode } from "react";
 import { toast } from "sonner";
-import { useCopyToClipboard } from "./hooks";
+import { useCopyToClipboard } from "./hooks/use-copy-to-clipboard";
 
 export function CopyText({
   value,

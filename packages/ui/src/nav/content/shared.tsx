@@ -2,7 +2,8 @@ import { cn } from "@dub/utils";
 import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import Link from "next/link";
 import { ComponentProps, ReactNode, SVGProps } from "react";
-import { ExpandingArrow, Icon } from "../../icons";
+import { Icon } from "../../icons";
+import ExpandingArrow from "../../icons/expanding-arrow";
 
 export const contentHeadingClassName =
   "text-xs uppercase text-neutral-500 dark:text-white/60";

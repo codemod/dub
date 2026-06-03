@@ -1,4 +1,4 @@
-import { formatDate } from "../..";
+import { formatDate } from "../../functions/datetime/format-date";
 
 export const formatPeriod = (d: {
   periodStart?: Date | null;

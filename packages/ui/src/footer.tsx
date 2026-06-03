@@ -6,7 +6,11 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { COMPARE_PAGES, FEATURES_LIST, LEGAL_PAGES } from "./content";
 import { DubStatusBadge } from "./dub-status-badge";
-import { Github, LinkedIn, ReferredVia, Twitter, YouTube } from "./icons";
+import { Github } from "./icons/github";
+import { LinkedIn } from "./icons/linkedin";
+import { ReferredVia } from "./icons/nucleo/referred-via";
+import { Twitter } from "./icons/twitter";
+import { YouTube } from "./icons/youtube";
 import { MaxWidthWrapper } from "./max-width-wrapper";
 import { NavWordmark } from "./nav-wordmark";
 

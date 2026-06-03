@@ -3,7 +3,7 @@ import { cva, VariantProps } from "class-variance-authority";
 import { LayoutGroup, motion } from "framer-motion";
 import Link from "next/link";
 import { Dispatch, SetStateAction, useId } from "react";
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight } from "./icons/nucleo/arrow-up-right";
 
 const tabSelectButtonVariants = cva("p-4 transition-colors duration-75", {
   variants: {

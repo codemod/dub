@@ -3,8 +3,9 @@ import { cn } from "@dub/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import { useCopyToClipboard } from "./hooks";
-import { Copy, Tick } from "./icons";
+import { useCopyToClipboard } from "./hooks/use-copy-to-clipboard";
+import Copy from "./icons/copy";
+import Tick from "./icons/tick";
 
 const copyButtonVariants = cva(
   "relative group rounded-full p-1.5 transition-all duration-75",

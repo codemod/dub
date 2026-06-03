@@ -26,7 +26,7 @@ import {
 import { Drawer } from "vaul";
 import { Badge } from "./badge";
 import { BlurImage } from "./blur-image";
-import { useMediaQuery } from "./hooks";
+import { useMediaQuery } from "./hooks/use-media-query";
 import { useScrollProgress } from "./hooks/use-scroll-progress";
 
 const InputSelectContext = createContext<{

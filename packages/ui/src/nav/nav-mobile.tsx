@@ -9,12 +9,10 @@ import useSWR from "swr";
 import { AnimatedSizeContainer } from "../animated-size-container";
 import { ButtonProps, buttonVariants } from "../button";
 import { NavItemChild, NavItemChildren } from "../content";
-import {
-  DubAnalyticsIcon,
-  DubApiIcon,
-  DubLinksIcon,
-  DubPartnersIcon,
-} from "../icons";
+import { DubAnalyticsIcon } from "../icons/dub-analytics";
+import { DubApiIcon } from "../icons/dub-api";
+import { DubLinksIcon } from "../icons/dub-links";
+import { DubPartnersIcon } from "../icons/dub-partners";
 import { navItems, type NavTheme } from "./nav";
 
 const specialIcons: Record<string, ReactNode> = {
