@@ -9,7 +9,7 @@ import { PropsWithChildren, SVGProps, createContext, useId } from "react";
 import useSWR from "swr";
 import { buttonVariants } from "../button";
 import { FEATURES_LIST, RESOURCES, SOLUTIONS } from "../content";
-import { useScroll } from "../hooks";
+import { useScroll } from "../hooks/use-scroll";
 import { MaxWidthWrapper } from "../max-width-wrapper";
 import { NavWordmark } from "../nav-wordmark";
 import { ProductContent } from "./content/product-content";

@@ -7,9 +7,9 @@ import { useParams } from "next/navigation";
 import { MouseEvent, useCallback, useContext, useState } from "react";
 import { toast } from "sonner";
 import { Button, ButtonProps } from "./button";
-import { useCopyToClipboard } from "./hooks";
+import { useCopyToClipboard } from "./hooks/use-copy-to-clipboard";
 import { Logo } from "./logo";
-import { NavContext } from "./nav";
+import { NavContext } from "./nav/nav";
 import { Wordmark } from "./wordmark";
 
 const logoSvg = `<svg width="65" height="64" viewBox="0 0 65 64" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -1,10 +1,7 @@
 import slugify from "@sindresorhus/slugify";
-import {
-  DUB_DOMAINS,
-  SECOND_LEVEL_DOMAINS,
-  SPECIAL_APEX_DOMAINS,
-  ccTLDs,
-} from "../constants";
+import { DUB_DOMAINS } from "../constants/dub-domains";
+import { SECOND_LEVEL_DOMAINS, SPECIAL_APEX_DOMAINS } from "../constants/domains";
+import { ccTLDs } from "../constants/cctlds";
 import { isValidUrl } from "./urls";
 
 export const generateDomainFromName = (name: string) => {

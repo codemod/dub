@@ -1,6 +1,6 @@
 import { capitalize, cn } from "@dub/utils";
 import { Link2 } from "lucide-react";
-import { CursorRays } from "../../../icons";
+import { CursorRays } from "../../../icons/nucleo/cursor-rays";
 
 const data = {
   clicks: {

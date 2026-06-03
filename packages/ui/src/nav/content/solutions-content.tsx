@@ -3,7 +3,9 @@ import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import Link from "next/link";
 import { SDKS } from "../../content";
 import { Grid } from "../../grid";
-import { DiamondTurnRightFill, MicrophoneFill, UsersFill } from "../../icons";
+import { DiamondTurnRightFill } from "../../icons/nucleo/diamond-turn-right-fill";
+import { MicrophoneFill } from "../../icons/nucleo/microphone-fill";
+import { UsersFill } from "../../icons/nucleo/users-fill";
 import {
   ContentLinkCard,
   contentHeadingClassName,

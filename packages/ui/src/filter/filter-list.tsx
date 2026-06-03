@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { ReactNode, isValidElement } from "react";
 import { AnimatedSizeContainer } from "../animated-size-container";
-import { useKeyboardShortcut } from "../hooks";
+import { useKeyboardShortcut } from "../hooks/use-keyboard-shortcut";
 import { Filter, FilterOption } from "./types";
 
 type FilterListProps = {

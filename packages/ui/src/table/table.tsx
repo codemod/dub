@@ -29,7 +29,8 @@ import {
   useState,
 } from "react";
 import { Button } from "../button";
-import { LoadingSpinner, SortOrder } from "../icons";
+import { LoadingSpinner } from "../icons/loading-spinner";
+import SortOrder from "../icons/sort-order";
 
 const tableCellClassName = (columnId: string, clickable?: boolean) =>
   cn([

@@ -14,9 +14,12 @@ import {
   useState,
 } from "react";
 import { AnimatedSizeContainer } from "../animated-size-container";
-import { useKeyboardShortcut, useMediaQuery } from "../hooks";
+import { useKeyboardShortcut } from "../hooks/use-keyboard-shortcut";
+import { useMediaQuery } from "../hooks/use-media-query";
 import { useScrollProgress } from "../hooks/use-scroll-progress";
-import { Check, LoadingSpinner, Magic } from "../icons";
+import { Check } from "../icons/nucleo/check";
+import { LoadingSpinner } from "../icons/loading-spinner";
+import Magic from "../icons/magic";
 import { Popover } from "../popover";
 import { Filter, FilterOption } from "./types";
 

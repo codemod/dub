@@ -2,7 +2,9 @@ import { cn, resizeImage } from "@dub/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { DragEvent, ReactNode, useState } from "react";
 import { toast } from "sonner";
-import { CloudUpload, Icon, LoadingCircle } from "./icons";
+import { Icon } from "./icons";
+import { CloudUpload } from "./icons/nucleo/cloud-upload";
+import { LoadingCircle } from "./icons/loading-circle";
 
 type AcceptedFileFormats =
   | "any"

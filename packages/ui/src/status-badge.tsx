@@ -1,13 +1,11 @@
 import { cn } from "@dub/utils";
 import { cva, type VariantProps } from "class-variance-authority";
-import {
-  CircleCheck,
-  CircleHalfDottedCheck,
-  CircleHalfDottedClock,
-  CircleInfo,
-  CircleWarning,
-  Icon,
-} from "./icons";
+import { Icon } from "./icons";
+import { CircleCheck } from "./icons/nucleo/circle-check";
+import { CircleHalfDottedCheck } from "./icons/nucleo/circle-half-dotted-check";
+import { CircleHalfDottedClock } from "./icons/nucleo/circle-half-dotted-clock";
+import { CircleInfo } from "./icons/nucleo/circle-info";
+import { CircleWarning } from "./icons/nucleo/circle-warning";
 import { DynamicTooltipWrapper } from "./tooltip";
 
 const statusBadgeVariants = cva(

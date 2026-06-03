@@ -3,14 +3,12 @@
 import { cn } from "@dub/utils";
 import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useMediaQuery } from "./hooks/use-media-query";
-import {
-  Flag6,
-  Gift,
-  GlobePointer,
-  InputSearch,
-  Page2,
-  SatelliteDish,
-} from "./icons/nucleo";
+import { Flag6 } from "./icons/nucleo/flag6";
+import { Gift } from "./icons/nucleo/gift";
+import { GlobePointer } from "./icons/nucleo/globe-pointer";
+import { InputSearch } from "./icons/nucleo/input-search";
+import { Page2 } from "./icons/nucleo/page2";
+import { SatelliteDish } from "./icons/nucleo/satellite-dish";
 import { DynamicTooltipWrapper, Tooltip } from "./tooltip";
 
 export const UTM_PARAMETERS = [
