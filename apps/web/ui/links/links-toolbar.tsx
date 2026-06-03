@@ -26,7 +26,7 @@ import { useLinkBuilder } from "../modals/link-builder";
 import { useLinkConversionTrackingModal } from "../modals/link-conversion-tracking-modal";
 import { useMoveLinkToFolderModal } from "../modals/move-link-to-folder-modal";
 import { useTagLinkModal } from "../modals/tag-link-modal";
-import { X } from "../shared/icons";
+import X from "../shared/icons/x";
 import ArchivedLinksHint from "./archived-links-hint";
 import { useLinkSelection } from "./link-selection-provider";
 import { LinksListContext, ResponseLink } from "./links-container";

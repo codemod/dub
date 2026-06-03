@@ -42,7 +42,7 @@ import {
 import { toast } from "sonner";
 import { useDebounce } from "use-debounce";
 import { FreeDotLinkBanner } from "../domains/free-dot-link-banner";
-import { AlertCircleFill } from "../shared/icons";
+import AlertCircleFill from "../shared/icons/alert-circle-fill";
 import { UpgradeRequiredToast } from "../shared/upgrade-required-toast";
 import { useAvailableDomains } from "./use-available-domains";
 

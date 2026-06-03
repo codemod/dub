@@ -2,7 +2,7 @@ import { prisma } from "@dub/prisma";
 import "dotenv-flow/config";
 import { linkCache } from "../../lib/api/links/cache";
 import { includeTags } from "../../lib/api/links/include-tags";
-import { recordLink } from "../../lib/tinybird";
+import { recordLink } from "../../lib/tinybird/record-link";
 
 // update links
 async function main() {

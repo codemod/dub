@@ -28,7 +28,7 @@ import { useLinkBuilder } from "../modals/link-builder";
 import { useLinkQRModal } from "../modals/link-qr-modal";
 import { useMoveLinkToFolderModal } from "../modals/move-link-to-folder-modal";
 import { useTransferLinkModal } from "../modals/transfer-link-modal";
-import { ThreeDots } from "../shared/icons";
+import ThreeDots from "../shared/icons/three-dots";
 
 const OPTIONS = {
   edit: "e",

@@ -3,7 +3,8 @@ import { generateRandomName } from "@/lib/names";
 import { prisma } from "@dub/prisma";
 import { DUB_WORKSPACE_ID, nanoid } from "@dub/utils";
 import "dotenv-flow/config";
-import { getClickEvent, recordLeadWithTimestamp } from "../../lib/tinybird";
+import { getClickEvent } from "../../lib/tinybird/get-click-event";
+import { recordLeadWithTimestamp } from "../../lib/tinybird/record-lead";
 
 const referredUserEmail = "xxx@x.com";
 const referredWorkspaceSlug = "xxx";

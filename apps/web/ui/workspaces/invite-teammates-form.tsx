@@ -9,7 +9,7 @@ import posthog from "posthog-js";
 import { useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { mutate } from "swr";
-import { CheckCircleFill } from "../shared/icons";
+import CheckCircleFill from "../shared/icons/check-circle-fill";
 import { UpgradeRequiredToast } from "../shared/upgrade-required-toast";
 
 type FormData = {

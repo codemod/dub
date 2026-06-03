@@ -1,7 +1,7 @@
 import { Popover } from "@dub/ui";
 import { cn } from "@dub/utils";
 import { useState } from "react";
-import { ThreeDots } from "../shared/icons";
+import ThreeDots from "../shared/icons/three-dots";
 import ExportButton from "./export-button";
 
 export default function AnalyticsOptions() {

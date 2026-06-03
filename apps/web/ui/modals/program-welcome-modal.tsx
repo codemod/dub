@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { CheckCircleFill } from "../shared/icons";
+import CheckCircleFill from "../shared/icons/check-circle-fill";
 import { ModalHero } from "../shared/modal-hero";
 
 const NEXT_STEPS = [

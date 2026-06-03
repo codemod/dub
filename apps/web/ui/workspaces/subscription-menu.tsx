@@ -14,7 +14,7 @@ import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { ThreeDots } from "../shared/icons";
+import ThreeDots from "../shared/icons/three-dots";
 
 export default function SubscriptionMenu() {
   const { id: workspaceId } = useWorkspace();
