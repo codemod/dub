@@ -1,7 +1,7 @@
 import { APP_DOMAIN } from "@dub/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { UserProps } from "../types";
-import { parse } from "./utils";
+import { parse } from "./utils/parse";
 import { getDefaultWorkspace } from "./utils/get-default-workspace";
 
 export default async function NewLinkMiddleware(

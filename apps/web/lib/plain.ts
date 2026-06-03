@@ -1,5 +1,5 @@
 import { CreateThreadInput, PlainClient } from "@team-plain/typescript-sdk";
-import { Session } from "./auth";
+import { Session } from "./auth/utils";
 
 export const plain = new PlainClient({
   apiKey: process.env.PLAIN_API_KEY as string,

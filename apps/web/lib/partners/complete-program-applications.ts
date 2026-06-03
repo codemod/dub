@@ -2,7 +2,7 @@ import { prisma } from "@dub/prisma";
 import { cookies } from "next/headers";
 import { createId } from "../api/create-id";
 import { notifyPartnerApplication } from "../api/partners/notify-partner-application";
-import { ratelimit } from "../upstash";
+import { ratelimit } from "../upstash/ratelimit";
 
 /**
  * Completes any outstanding program applications for a user

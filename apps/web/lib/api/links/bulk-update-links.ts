@@ -7,7 +7,7 @@ import { R2_URL, getParamsFromURL, nanoid, truncate } from "@dub/utils";
 import { waitUntil } from "@vercel/functions";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { propagateBulkLinkChanges } from "./propagate-bulk-link-changes";
-import { transformLink } from "./utils";
+import { transformLink } from "./utils/transform-link";
 
 export async function bulkUpdateLinks(
   // omit externalIds from params

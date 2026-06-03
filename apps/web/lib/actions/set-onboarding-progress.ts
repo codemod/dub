@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { ONBOARDING_STEPS } from "../onboarding/types";
-import { redis } from "../upstash";
+import { redis } from "../upstash/redis";
 import { authUserActionClient } from "./safe-action";
 
 // Generate a new client secret for an integration

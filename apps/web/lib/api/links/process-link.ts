@@ -20,7 +20,8 @@ import {
 } from "@dub/utils";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { businessFeaturesCheck, proFeaturesCheck } from "./plan-features-check";
-import { keyChecks, processKey } from "./utils";
+import { keyChecks } from "./utils/key-checks";
+import { processKey } from "./utils/process-key";
 
 export async function processLink<T extends Record<string, any>>({
   payload,

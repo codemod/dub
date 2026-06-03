@@ -5,7 +5,7 @@ import { R2_URL } from "@dub/utils";
 import { waitUntil } from "@vercel/functions";
 import { linkCache } from "./cache";
 import { includeTags } from "./include-tags";
-import { transformLink } from "./utils";
+import { transformLink } from "./utils/transform-link";
 
 export async function deleteLink(linkId: string) {
   const link = await prisma.link.delete({

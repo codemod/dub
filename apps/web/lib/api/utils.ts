@@ -2,7 +2,7 @@ import { ipAddress } from "@vercel/functions";
 import { getToken } from "next-auth/jwt";
 import { headers } from "next/headers";
 import { NextRequest } from "next/server";
-import { ratelimit } from "../upstash";
+import { ratelimit } from "../upstash/ratelimit";
 import { DubApiError } from "./errors";
 
 export const parseRequestBody = async (req: Request) => {

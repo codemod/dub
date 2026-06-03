@@ -15,7 +15,7 @@ import { prisma } from "@dub/prisma";
 import { waitUntil } from "@vercel/functions";
 import { getLinkOrThrow } from "../../api/links/get-link-or-throw";
 import { getProgramOrThrow } from "../../api/programs/get-program-or-throw";
-import { recordLink } from "../../tinybird";
+import { recordLink } from "../../tinybird/record-link";
 import { authActionClient } from "../safe-action";
 
 // Approve a partner application
