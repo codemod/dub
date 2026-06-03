@@ -20,7 +20,9 @@ import { toast } from "sonner";
 import { useDeleteFolderModal } from "../modals/delete-folder-modal";
 import { useRenameFolderModal } from "../modals/rename-folder-modal";
 import { useDefaultFolderModal } from "../modals/set-default-folder-modal";
-import { Chart, Delete, ThreeDots } from "../shared/icons";
+import Chart from "../shared/icons/chart";
+import Delete from "../shared/icons/delete";
+import ThreeDots from "../shared/icons/three-dots";
 import { useFolderPermissionsPanel } from "./folder-permissions-panel";
 import { isDefaultFolder } from "./utils";
 

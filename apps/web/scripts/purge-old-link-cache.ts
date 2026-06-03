@@ -1,6 +1,6 @@
 import { prisma } from "@dub/prisma";
 import "dotenv-flow/config";
-import { redis } from "../lib/upstash";
+import { redis } from "../lib/upstash/redis";
 
 const batch = 3;
 

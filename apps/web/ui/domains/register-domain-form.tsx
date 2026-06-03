@@ -15,7 +15,8 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useDebounce } from "use-debounce";
-import { AlertCircleFill, CheckCircleFill } from "../shared/icons";
+import AlertCircleFill from "../shared/icons/alert-circle-fill";
+import CheckCircleFill from "../shared/icons/check-circle-fill";
 import { ProBadgeTooltip } from "../shared/pro-badge-tooltip";
 
 interface DomainSearchResult {

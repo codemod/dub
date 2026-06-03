@@ -6,7 +6,7 @@ import {
   forwardRef,
   useRef,
 } from "react";
-import { useResizeObserver } from "./hooks";
+import { useResizeObserver } from "./hooks/use-resize-observer";
 
 type AnimatedSizeContainerProps = PropsWithChildren<{
   width?: boolean;

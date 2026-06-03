@@ -10,7 +10,7 @@ import {
 import { getParamsFromURL, getUrlFromString } from "@dub/utils";
 import { forwardRef, HTMLProps, ReactNode, useId } from "react";
 import { useFormContext } from "react-hook-form";
-import { AlertCircleFill } from "../shared/icons";
+import AlertCircleFill from "../shared/icons/alert-circle-fill";
 import { ProBadgeTooltip } from "../shared/pro-badge-tooltip";
 import { LinkFormData } from "./link-builder/link-builder-provider";
 

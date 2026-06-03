@@ -6,7 +6,7 @@ import { Area } from "@visx/shape";
 import { Text } from "@visx/text";
 import { motion } from "framer-motion";
 import { Fragment, useMemo, useRef, useState } from "react";
-import { useMediaQuery } from "../hooks";
+import { useMediaQuery } from "../hooks/use-media-query";
 
 const layers = [
   {

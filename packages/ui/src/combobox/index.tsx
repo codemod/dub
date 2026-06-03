@@ -14,15 +14,14 @@ import {
 } from "react";
 import { AnimatedSizeContainer } from "../animated-size-container";
 import { Button, ButtonProps } from "../button";
-import { useMediaQuery, useScrollProgress } from "../hooks";
-import {
-  Check2,
-  CheckboxCheckedFill,
-  CheckboxUnchecked,
-  Icon,
-  LoadingSpinner,
-  Plus,
-} from "../icons";
+import { useMediaQuery } from "../hooks/use-media-query";
+import { useScrollProgress } from "../hooks/use-scroll-progress";
+import { Icon } from "../icons";
+import { Check2 } from "../icons/nucleo/check2";
+import { CheckboxCheckedFill } from "../icons/nucleo/checkbox-checked-fill";
+import { CheckboxUnchecked } from "../icons/nucleo/checkbox-unchecked";
+import { LoadingSpinner } from "../icons/loading-spinner";
+import { Plus } from "../icons/nucleo/plus";
 import { Popover, PopoverProps } from "../popover";
 import { Tooltip } from "../tooltip";
 

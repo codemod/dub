@@ -21,7 +21,7 @@ import { toast } from "sonner";
 import useSWR, { mutate } from "swr";
 import { Drawer } from "vaul";
 import { AnimatedEmptyState } from "../shared/animated-empty-state";
-import { X } from "../shared/icons";
+import X from "../shared/icons/x";
 import { FolderIcon } from "./folder-icon";
 import { RequestFolderEditAccessButton } from "./request-edit-button";
 

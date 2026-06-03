@@ -9,15 +9,13 @@ import { geolocation, ipAddress } from "@vercel/functions";
 import { userAgent } from "next/server";
 import { clickCache } from "../api/links/click-cache";
 import { ExpandedLink, transformLink } from "../api/links/utils/transform-link";
-import {
-  detectBot,
-  detectQr,
-  getFinalUrlForRecordClick,
-  getIdentityHash,
-} from "../middleware/utils";
-import { conn } from "../planetscale";
+import { detectBot } from "../middleware/utils/detect-bot";
+import { detectQr } from "../middleware/utils/detect-qr";
+import { getFinalUrlForRecordClick } from "../middleware/utils/get-final-url";
+import { getIdentityHash } from "../middleware/utils/get-identity-hash";
+import { conn } from "../planetscale/connection";
 import { WorkspaceProps } from "../types";
-import { redis } from "../upstash";
+import { redis } from "../upstash/redis";
 import { webhookCache } from "../webhook/cache";
 import { sendWebhooks } from "../webhook/qstash";
 import { transformClickEventData } from "../webhook/transform";

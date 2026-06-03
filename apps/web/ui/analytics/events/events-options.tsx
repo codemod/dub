@@ -1,6 +1,6 @@
 import { Button, Popover } from "@dub/ui";
 import { useContext, useState } from "react";
-import { ThreeDots } from "../../shared/icons";
+import ThreeDots from "../../shared/icons/three-dots";
 import { EventsContext } from "./events-provider";
 import ExportButton from "./export-button";
 

@@ -1,7 +1,7 @@
 import { createId } from "@/lib/api/create-id";
 import "dotenv-flow/config";
 import { XMLParser } from "fast-xml-parser";
-import { bulkCreateLinks } from "../lib/api/links";
+import { bulkCreateLinks } from "../lib/api/links/bulk-create-links";
 
 async function fetchSitemap(url: string) {
   const response = await fetch(url);

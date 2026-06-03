@@ -13,7 +13,7 @@ import { CircleCheck, CircleHalfDottedClock, Copy } from "@dub/ui/icons";
 import { PropsWithChildren, useEffect, useState } from "react";
 import { Highlighter } from "shiki";
 import { toast } from "sonner";
-import { X } from "../shared/icons";
+import X from "../shared/icons/x";
 
 export type EventListProps = PropsWithChildren<{
   events: WebhookEventProps[];

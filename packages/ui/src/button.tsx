@@ -1,7 +1,7 @@
 import { cn } from "@dub/utils";
 import { VariantProps, cva } from "class-variance-authority";
 import { ReactNode, forwardRef } from "react";
-import { LoadingSpinner } from "./icons";
+import { LoadingSpinner } from "./icons/loading-spinner";
 import { Tooltip } from "./tooltip";
 
 export const buttonVariants = cva("transition-all", {
