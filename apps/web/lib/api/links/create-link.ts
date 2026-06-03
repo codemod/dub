@@ -21,7 +21,7 @@ import { linkCache } from "./cache";
 import { encodeKeyIfCaseSensitive } from "./case-sensitivity";
 import { includeTags } from "./include-tags";
 import { updateLinksUsage } from "./update-links-usage";
-import { transformLink } from "./utils";
+import { transformLink } from "./utils/transform-link";
 
 export async function createLink(link: ProcessedLinkProps) {
   let {

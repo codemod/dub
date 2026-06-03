@@ -3,7 +3,7 @@ import { recordLinkTB, transformLinkTB } from "@/lib/tinybird";
 import { prisma } from "@dub/prisma";
 import { R2_URL } from "@dub/utils";
 import { linkCache } from "./cache";
-import { ExpandedLink } from "./utils";
+import { ExpandedLink } from "./utils/transform-link";
 
 export async function bulkDeleteLinks(links: ExpandedLink[]) {
   if (links.length === 0) {

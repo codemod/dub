@@ -3,7 +3,7 @@
 import { sendEmail } from "@dub/email";
 import { ReferralInvite } from "@dub/email/templates/referral-invite";
 import { z } from "zod";
-import { ratelimit } from "../upstash";
+import { ratelimit } from "../upstash/ratelimit";
 import { emailSchema } from "../zod/schemas/auth";
 import { authActionClient } from "./safe-action";
 

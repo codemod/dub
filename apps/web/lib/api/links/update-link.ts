@@ -19,7 +19,7 @@ import { scheduleABTestCompletion } from "./ab-test-scheduler";
 import { linkCache } from "./cache";
 import { encodeKeyIfCaseSensitive } from "./case-sensitivity";
 import { includeTags } from "./include-tags";
-import { transformLink } from "./utils";
+import { transformLink } from "./utils/transform-link";
 
 export async function updateLink({
   oldLink,

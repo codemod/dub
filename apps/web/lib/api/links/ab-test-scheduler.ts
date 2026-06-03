@@ -1,6 +1,6 @@
 import { qstash } from "@/lib/cron";
 import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
-import { ExpandedLink } from "./utils";
+import { ExpandedLink } from "./utils/transform-link";
 
 // Schedules a job to complete a link's AB test
 export async function scheduleABTestCompletion(

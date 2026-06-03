@@ -7,7 +7,7 @@ import { prisma } from "@dub/prisma";
 import { get } from "@vercel/edge-config";
 import { flattenValidationErrors } from "next-safe-action";
 import { getIP } from "../api/utils";
-import { generateOTP } from "../auth";
+import { generateOTP } from "../auth/utils";
 import { EMAIL_OTP_EXPIRY_IN } from "../auth/constants";
 import z from "../zod";
 import { emailSchema, passwordSchema } from "../zod/schemas/auth";

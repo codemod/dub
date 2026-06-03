@@ -12,7 +12,7 @@ import {
 import { throwIfNoAccess } from "../api/tokens/permissions";
 import { Scope, mapScopesToPermissions } from "../api/tokens/scopes";
 import { normalizeWorkspaceId } from "../api/workspace-id";
-import { getFeatureFlags } from "../edge-config";
+import { getFeatureFlags } from "../edge-config/get-feature-flags";
 import { logConversionEvent } from "../tinybird/log-conversion-events";
 import { hashToken } from "./hash-token";
 import { Session, getSession } from "./utils";

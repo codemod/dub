@@ -3,7 +3,7 @@
 import { plain, upsertPlainCustomer } from "@/lib/plain";
 import { prisma } from "@dub/prisma";
 import { ComponentDividerSpacingSize } from "@team-plain/typescript-sdk";
-import { ratelimit } from "../upstash";
+import { ratelimit } from "../upstash/ratelimit";
 import z from "../zod";
 import { authActionClient } from "./safe-action";
 

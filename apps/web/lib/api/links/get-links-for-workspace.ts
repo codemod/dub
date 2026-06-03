@@ -3,7 +3,7 @@ import { getLinksQuerySchemaExtended } from "@/lib/zod/schemas/links";
 import { prisma } from "@dub/prisma";
 import { combineTagIds } from "../tags/combine-tag-ids";
 import { encodeKeyIfCaseSensitive } from "./case-sensitivity";
-import { transformLink } from "./utils";
+import { transformLink } from "./utils/transform-link";
 
 export async function getLinksForWorkspace({
   workspaceId,

@@ -1,7 +1,7 @@
 import { prisma } from "@dub/prisma";
 import { createSafeActionClient } from "next-safe-action";
 import { normalizeWorkspaceId } from "../api/workspace-id";
-import { getSession } from "../auth";
+import { getSession } from "../auth/utils";
 import { PlanProps } from "../types";
 
 export const actionClient = createSafeActionClient({
